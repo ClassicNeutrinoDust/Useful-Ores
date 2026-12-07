@@ -3,7 +3,7 @@
 
 Useful Ores expands the normal ores-and-gear formula with custom resources, equipment, redstone systems, machines, magic, alchemy, world-generation features, and utility mechanics.
 
-**Current release line:** `2.1.9/2.2.0`  
+**Current release line:** `2.1.9/2.2.0/2.2.1`  
 **Author:** NeutrinoDust  
 **Environment:** Client and server  
 **Loaders:** Fabric, NeoForge  
@@ -210,4 +210,4 @@ Useful Ores requires GeckoLib. Install the GeckoLib build matching your Minecraf
 
 ## Release line
 
-The public 2.1.9/2.2.0 files include builds for Minecraft 1.20.1, 1.21-1.21.1, 1.21.3-1.21.8, 1.21.10–1.21.11, 26.1.2, 26.2, and 26.3, across Fabric and NeoForge and forge(1.20.1). The 26.3 release is available for both loaders. 
+The public 2.1.9/2.2.0/2.2.1 files include builds for Minecraft 1.20.1, 1.21-1.21.1, 1.21.3-1.21.8, 1.21.10–1.21.11, 26.1.2, 26.2, and 26.3, across Fabric and NeoForge and forge(1.20.1). The 26.3 release is available for both loaders. 
