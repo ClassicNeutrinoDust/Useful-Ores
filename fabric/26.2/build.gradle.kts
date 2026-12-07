@@ -1,10 +1,10 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.15.+"
+    id("net.fabricmc.fabric-loom") version "1.17.+"
     id("java")
 }
 
 val modId = "useful_ores"
-val modVersion = project.findProperty("mod_version") as String? ?: "2.1.8-26.2"
+val modVersion = project.findProperty("mod_version") as String? ?: "2.2.1-26.2"
 val minecraftVersion = project.findProperty("minecraft_version") as String? ?: "26.2"
 val fabricLoaderVersion = project.findProperty("fabric_loader_version") as String? ?: "0.18.6"
 val fabricApiVersion = project.findProperty("fabric_api_version") as String? ?: "0.152.2+26.2"
@@ -13,7 +13,16 @@ group = "com.neutrinodust"
 version = modVersion
 
 base {
-    archivesName.set("$modId-fabric")
+    archivesName.set("useful-ores-fabric")
+}
+
+// Release JAR: useful-ores-fabric-<version>-<minecraft-version>.jar
+// Loom may register remapJar after this script's initial configuration phase.
+// configureEach defers configuration until the task is registered.
+tasks.configureEach {
+    if (name == "remapJar") {
+        (this as org.gradle.api.tasks.bundling.AbstractArchiveTask).archiveClassifier.set(minecraftVersion)
+    }
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -26,27 +35,27 @@ repositories {
     }
 }
 
-// Minecraft 26.1+ ships fully unobfuscated (Mojang's own names, no more obfuscation
-// maps) - Loom 1.15's non-remapping "fabric-loom" plugin does NOT take a `mappings(...)`
-// dependency at all (there is nothing left to map), and dependencies use the standard
-// `implementation`/`compileOnly` configurations instead of the old `modImplementation`/
-// `modCompileOnly` (those were for remapping mod jars, which no longer happens either).
-// See https://fabricmc.net/2026/03/14/261.html - do not add mappings(loom.officialMojangMappings())
-// back in, that call is what caused the earlier "Failed to find official mojang mappings
-// for 26.1.2" build failure; there are no mappings published for 26.1+ because the game
-// itself is no longer obfuscated.
+                                                                                    
+                                                                                         
+                                                                                      
+                                                                                        
+                                                                                        
+                                                                                                    
+                                                                                         
+                                                                                        
+                                  
 dependencies {
     minecraft("com.mojang:minecraft:$minecraftVersion")
     implementation("net.fabricmc:fabric-loader:$fabricLoaderVersion")
     implementation("net.fabricmc.fabric-api:fabric-api:$fabricApiVersion")
 
-    // GeckoLib remains available for the other mod content; the Solarite minecart itself does not use it.
+                                                                                                          
     implementation(files("libs/geckolib-fabric-26.2-5.5.5.jar"))
 
-    // No Sodium dependency: Fabric users get real, official Sodium as a separate mod
-    // install. The NeoForge build's Sodium compat mixin (compileOnly against Sodium's
-    // inner jar) is NOT ported as-is - see MixinNotes.md for what to do with
-    // SodiumMixinPlugin/its guarded mixin when you get to the mixin subsystem pass.
+                                                                                     
+                                                                                      
+                                                                             
+                                                                                    
 }
 
 tasks.processResources {
@@ -57,6 +66,7 @@ tasks.processResources {
 }
 
 tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
     options.release.set(25)
 }
 

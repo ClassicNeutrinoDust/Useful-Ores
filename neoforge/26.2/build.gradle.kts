@@ -4,7 +4,7 @@ plugins {
 }
 
 val modId = "useful_ores"
-val modVersion = project.findProperty("mod_version") as String? ?: "2.1.8-26.2"
+val modVersion = project.findProperty("mod_version") as String? ?: "2.2.1"
 val neoForgeVersion = project.findProperty("neoforge_version") as String? ?: "26.2.0.88"
 val minecraftVersion = project.findProperty("minecraft_version") as String? ?: "26.2"
 
@@ -12,7 +12,12 @@ group = "com.neutrinodust"
 version = modVersion
 
 base {
-    archivesName.set("$modId-neoforge")
+    archivesName.set("useful-ores-neoforge")
+}
+
+// Release JAR: useful-ores-neoforge-<version>-<minecraft-version>.jar
+tasks.named("jar") {
+    (this as org.gradle.api.tasks.bundling.AbstractArchiveTask).archiveClassifier.set(minecraftVersion)
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -21,10 +26,10 @@ neoForge {
     version = neoForgeVersion
 
     parchment {
-        // Fill in a parchment mappings version for your Minecraft version if you want
-        // parameter names / javadocs in the dev environment, e.g.:
-        // minecraftVersion = "26.2"
-        // mappingsVersion = "<latest for this MC version>"
+                                                                                      
+                                                                   
+                                    
+                                                           
     }
 
     runs {
@@ -66,7 +71,13 @@ repositories {
 }
 
 dependencies {
-    // GeckoLib 5.5.6 for Minecraft 26.2, supplied locally.
+                                                           
     implementation(files("libs/geckolib-neoforge-26.2-5.5.6.jar"))
 
+}
+
+
+// Compile localized Java source with UTF-8 on every operating system.
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
 }
