@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "useful_ores:extruding_crystal_ore",
+            "items": "useful_ores:extruding_crystal_nugget",
             "count": {
               "min": 1
             }
