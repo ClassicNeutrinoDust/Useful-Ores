@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "useful_ores:chromite_ore",
+            "items": "useful_ores:raw_chromite",
             "count": {
               "min": 1
             }
