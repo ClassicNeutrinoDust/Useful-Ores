@@ -10,6 +10,7 @@ Useful Ores expands the normal ores-and-gear formula with custom resources, equi
 **Required dependency:** GeckoLib  
 
 ## What it adds
+<img width="2560" height="1440" alt="useful_ores_showcase" src="https://github.com/user-attachments/assets/7ba6afea-101a-4022-97ea-b51af4b074e9" />
 
 - **Custom ore and material families:** Multiple custom resource families with tools, weapons, armor, blocks, and recipes.
 - **Wireless redstone:** Wireless redstone relay/linking systems for remote redstone connections.
