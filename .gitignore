@@ -1,0 +1,36 @@
+# Gradle & build outputs
+.gradle/
+**/build/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Minecraft runtime / dev client & server folders
+**/run/
+run/
+**/run-data/
+**/logs/
+crash-reports/
+
+# IDE & editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+bin/
+out/
+eclipse/
+
+# Archives & backups
+*.zip
+old/
+retired/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+Desktop.ini
