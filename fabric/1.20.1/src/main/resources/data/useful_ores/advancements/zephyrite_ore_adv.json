@@ -21,7 +21,7 @@
         "items": [
           {
             "items": [
-              "useful_ores:zephyrite_ore"
+              "useful_ores:raw_zephyrite"
             ],
             "count": {
               "min": 1

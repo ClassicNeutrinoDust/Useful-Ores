@@ -21,7 +21,7 @@
         "items": [
           {
             "items": [
-              "useful_ores:phosgene_ore"
+              "useful_ores:raw_phosgene"
             ],
             "count": {
               "min": 1

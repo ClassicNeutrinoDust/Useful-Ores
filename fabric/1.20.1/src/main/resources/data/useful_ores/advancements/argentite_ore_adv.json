@@ -21,7 +21,7 @@
         "items": [
           {
             "items": [
-              "useful_ores:argentite_ore"
+              "useful_ores:raw_argentite"
             ],
             "count": {
               "min": 1

@@ -21,7 +21,7 @@
         "items": [
           {
             "items": [
-              "useful_ores:solarite_ore"
+              "useful_ores:raw_solarite"
             ],
             "count": {
               "min": 1

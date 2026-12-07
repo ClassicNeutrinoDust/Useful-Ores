@@ -21,7 +21,7 @@
         "items": [
           {
             "items": [
-              "useful_ores:osmium_ore"
+              "useful_ores:raw_osmium"
             ],
             "count": {
               "min": 1

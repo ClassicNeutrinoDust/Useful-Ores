@@ -21,7 +21,7 @@
         "items": [
           {
             "items": [
-              "useful_ores:painite_ore"
+              "useful_ores:raw_painite"
             ],
             "count": {
               "min": 1

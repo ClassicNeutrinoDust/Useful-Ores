@@ -23,7 +23,8 @@
     "MixinCobwebWeaving",
     "MixinServerPlayerGameModeFarseeker",
     "MixinBlockPopResourceFarseeker",
-    "MixinItemEntitySolarBattery"
+    "MixinItemEntitySolarBattery",
+    "MixinHopperLockedChest"
   ],
   "client": [
     "MixinItemRendererContextModels",

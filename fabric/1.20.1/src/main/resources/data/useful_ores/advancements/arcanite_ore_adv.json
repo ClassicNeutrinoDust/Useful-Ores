@@ -21,7 +21,7 @@
         "items": [
           {
             "items": [
-              "useful_ores:arcanite_ore"
+              "useful_ores:raw_arcanite"
             ],
             "count": {
               "min": 1

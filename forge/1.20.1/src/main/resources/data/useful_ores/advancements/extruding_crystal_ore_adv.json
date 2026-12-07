@@ -21,7 +21,7 @@
         "items": [
           {
             "items": [
-              "useful_ores:extruding_crystal_ore"
+              "useful_ores:extruding_crystal_nugget"
             ],
             "count": {
               "min": 1

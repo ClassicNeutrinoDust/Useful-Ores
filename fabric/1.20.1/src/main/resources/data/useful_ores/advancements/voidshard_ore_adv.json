@@ -21,7 +21,7 @@
         "items": [
           {
             "items": [
-              "useful_ores:voidshard_ore"
+              "useful_ores:raw_voidshard"
             ],
             "count": {
               "min": 1

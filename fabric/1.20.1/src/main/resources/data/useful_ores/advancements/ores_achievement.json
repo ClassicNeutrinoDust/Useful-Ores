@@ -36,7 +36,7 @@
       "conditions": {
         "items": [
           {
-            "items": [],
+            "items": ["useful_ores:raw_fulgurite"],
             "count": {
               "min": 1,
               "max": 1

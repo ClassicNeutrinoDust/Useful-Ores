@@ -33,7 +33,8 @@
     "MixinBlockCollisionsSolariteMinecart",
     "MixinPlayerDestroySpeed",
     "MixinEnchantmentHelperDepthStrider",
-    "MixinEnchantmentCanEnchant"
+    "MixinEnchantmentCanEnchant",
+    "MixinHopperLockedChest"
   ],
   "client": [
     "MixinItemRendererContextModels",
