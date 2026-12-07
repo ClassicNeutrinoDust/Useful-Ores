@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "useful_ores:lonsdaleite_ore",
+            "items": "useful_ores:raw_lonsdaleite",
             "count": {
               "min": 1
             }

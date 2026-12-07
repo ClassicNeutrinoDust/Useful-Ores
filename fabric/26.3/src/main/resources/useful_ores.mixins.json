@@ -29,7 +29,8 @@
     "MixinOldMinecartBehaviorSolariteHighSpeed",
     "MixinMinecartBehaviorAccessor",
     "MixinAbstractMinecartSolariteBehavior",
-    "MixinNewMinecartBehaviorSolariteBoost"
+    "MixinNewMinecartBehaviorSolariteBoost",
+    "MixinHopperLockedChest"
   ],
   "client": [
     "MixinPistonHeadRenderer",
