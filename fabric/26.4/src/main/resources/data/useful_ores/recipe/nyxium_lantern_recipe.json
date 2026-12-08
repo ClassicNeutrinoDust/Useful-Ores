@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:nyxium_lantern"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NTN",
+    "NNN"
+  ],
+  "key": {
+    "N": "#c:nuggets/nyxium",
+    "T": "useful_ores:nyxium_torch"
+  },
+  "result": {
+    "id": "useful_ores:nyxium_lantern",
+    "count": 1
+  }
+}

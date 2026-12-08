@@ -1,0 +1,36 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:raw_fulgurite"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:fulgurite_ingot"
+    }
+  ],
+  "criteria": {
+    "get_fulgurite_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:raw_materials/fulgurite"
+          }
+        ],
+        "count": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "useful_ores:fulgurite_blast_furnace_recipe",
+      "useful_ores:fulgurite_furnace_recipe",
+      "useful_ores:fulgurite_ingot_blast_furnace_recipe",
+      "useful_ores:fulgurite_ingot_furnace_recipe"
+    ]
+  }
+}

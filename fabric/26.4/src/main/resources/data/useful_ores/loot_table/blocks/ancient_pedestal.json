@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "useful_ores:blocks/ancient_pedestal",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "useful_ores:ancient_pedestal"
+        }
+      ],
+      "condition": {
+        "predicate": {
+          "items": "useful_ores:voidshard_pickaxe"
+        },
+        "type": "minecraft:match_tool"
+      }
+    }
+  ]
+}

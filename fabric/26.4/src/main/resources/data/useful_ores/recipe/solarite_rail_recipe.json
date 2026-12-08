@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:solarite_rail"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "X X",
+    "X#X",
+    "X X"
+  ],
+  "key": {
+    "#": "minecraft:stick",
+    "X": "useful_ores:solarite_ingot"
+  },
+  "result": {
+    "id": "useful_ores:solarite_rail",
+    "count": 16
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:osmium_sword"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:osmium_pickaxe"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:osmium_axe"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:osmium_hoe"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:osmium_shovel"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:osmium_helmet"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:osmium_chestplate"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:osmium_leggings"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:osmium_boots"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:osmium_nugget"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:osmium_block"
+    }
+  ],
+  "criteria": {
+    "get_osmium_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/osmium"
+          }
+        ],
+        "count": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "useful_ores:osmium_sword_recipe",
+      "useful_ores:osmium_pickaxe_recipe",
+      "useful_ores:osmium_axe_recipe",
+      "useful_ores:osmium_hoe_recipe",
+      "useful_ores:osmium_shovel_recipe",
+      "useful_ores:osmium_helmet_recipe",
+      "useful_ores:osmium_chestplate_recipe",
+      "useful_ores:osmium_leggings_recipe",
+      "useful_ores:osmium_boots_recipe",
+      "useful_ores:osmium_nugget_recipe",
+      "useful_ores:osmium_block_recipe"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:argentite_filter"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "minecraft:chest",
+    "A": "useful_ores:argentite_ingot"
+  },
+  "pattern": [
+    "A A",
+    "ACA",
+    " A "
+  ],
+  "result": {
+    "id": "useful_ores:argentite_filter"
+  }
+}

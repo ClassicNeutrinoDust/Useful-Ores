@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:argentite_torch"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#",
+    "X"
+  ],
+  "key": {
+    "#": "#c:nuggets/argentite",
+    "X": "minecraft:stick"
+  },
+  "result": {
+    "id": "useful_ores:argentite_torch",
+    "count": 4
+  }
+}

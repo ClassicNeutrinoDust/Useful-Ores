@@ -1,0 +1,79 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:chromite_sword"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:chromite_pickaxe"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:chromite_axe"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:chromite_hoe"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:chromite_shovel"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:chromite_helmet"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:chromite_chestplate"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:chromite_leggings"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:chromite_boots"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:chromite_nugget"
+    },
+    {
+      "condition": "useful_ores:item_enabled",
+      "item": "useful_ores:chromite_block"
+    }
+  ],
+  "criteria": {
+    "get_chromite_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/chromite"
+          }
+        ],
+        "count": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "useful_ores:chromite_sword_recipe",
+      "useful_ores:chromite_pickaxe_recipe",
+      "useful_ores:chromite_axe_recipe",
+      "useful_ores:chromite_hoe_recipe",
+      "useful_ores:chromite_shovel_recipe",
+      "useful_ores:chromite_helmet_recipe",
+      "useful_ores:chromite_chestplate_recipe",
+      "useful_ores:chromite_leggings_recipe",
+      "useful_ores:chromite_boots_recipe",
+      "useful_ores:chromite_nugget_recipe",
+      "useful_ores:chromite_block_recipe"
+    ]
+  }
+}
