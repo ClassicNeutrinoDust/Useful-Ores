@@ -21,6 +21,7 @@ val targets = listOf(
     Target("fabric", "26.1.2", file("fabric/26.1.2")),
     Target("fabric", "26.2", file("fabric/26.2")),
     Target("fabric", "26.3", file("fabric/26.3")),
+    Target("fabric", "26.3", file("fabric/26.4")),
     Target("forge", "1.20.1", file("forge/1.20.1")),
     Target("neoforge", "1.21.1-1.21", file("neoforge/1.21.1-1.21")),
     Target("neoforge", "1.21.3", file("neoforge/1.21.3")),
@@ -32,7 +33,8 @@ val targets = listOf(
     Target("neoforge", "1.21.11", file("neoforge/1.21.11")),
     Target("neoforge", "26.1.2", file("neoforge/26.1.2")),
     Target("neoforge", "26.2", file("neoforge/26.2")),
-    Target("neoforge", "26.3", file("neoforge/26.3"))
+    Target("neoforge", "26.3", file("neoforge/26.3")),
+    Target("neoforge", "26.3", file("neoforge/26.4"))
 )
 
 fun loaderLabel(loader: String): String =
@@ -73,8 +75,8 @@ tasks.register<DefaultTask>("listBuilds") {
         println("Generic:")
         println("  gradle build -Ploader=fabric -PmcVersion=1.20.1")
         println("  gradle build -Ploader=forge -PmcVersion=1.20.1")
-        println("  gradle build -Ploader=fabric -PmcVersion=26.3")
-        println("  gradle build -Ploader=neoforge -PmcVersion=26.3")
+        println("  gradle build -Ploader=fabric -PmcVersion=26.4")
+        println("  gradle build -Ploader=neoforge -PmcVersion=26.4")
         println()
     }
 }
@@ -327,6 +329,23 @@ tasks.register<GradleBuild>("buildFabric263") {
     }
 }
 
+tasks.register<GradleBuild>("buildFabric264") {
+    group = "Useful Ores"
+    description = "Build Useful Ores for Fabric Minecraft 26.4."
+    dir = file("fabric/26.3")
+    tasks = listOf("build")
+    doFirst {
+        printTarget(Target("fabric", "26.4", dir))
+    }
+    doLast {
+        println()
+        println("BUILD FINISHED")
+        println("Minecraft version : 26.4")
+        println("Loader            : Fabric")
+        println()
+    }
+}
+
 tasks.register<GradleBuild>("buildForge1201") {
     group = "Useful Ores"
     description = "Build Useful Ores for Forge Minecraft 1.20.1."
@@ -526,6 +545,23 @@ tasks.register<GradleBuild>("buildNeoForge263") {
         println()
         println("BUILD FINISHED")
         println("Minecraft version : 26.3")
+        println("Loader            : NeoForge")
+        println()
+    }
+}
+
+tasks.register<GradleBuild>("buildNeoForge263") {
+    group = "Useful Ores"
+    description = "Build Useful Ores for NeoForge Minecraft 26.4."
+    dir = file("neoforge/26.3")
+    tasks = listOf("build")
+    doFirst {
+        printTarget(Target("neoforge", "26.4", dir))
+    }
+    doLast {
+        println()
+        println("BUILD FINISHED")
+        println("Minecraft version : 26.4")
         println("Loader            : NeoForge")
         println()
     }
