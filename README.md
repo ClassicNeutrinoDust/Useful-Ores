@@ -47,6 +47,15 @@ The current public project description documents the following ore/material gene
 | Voidshard | End | 0 to 20 | 1 vein every 5 chunks; 20% chance |
 | Painite | Nether | 8 to 119 | 7 veins/chunk |
 
+## Ore generation charts:
+
+<img width="1600" height="960" alt="useful_ores_book_overworld" src="https://github.com/user-attachments/assets/16b0e92a-71d2-4d4f-8ec9-5760e4747563" />
+
+<img width="1600" height="960" alt="useful_ores_book_nether" src="https://github.com/user-attachments/assets/5358f14f-e229-4848-9b9f-dcbbcdc24ad3" />
+
+<img width="1600" height="960" alt="useful_ores_book_end" src="https://github.com/user-attachments/assets/f4f6da36-575d-4e13-a7bf-cbee8120f41a" />
+
+
 ## Notable items and systems
 
 ### Combat and utility
@@ -87,8 +96,8 @@ The current public project description documents the following ore/material gene
 
 | Loader | Minecraft versions |
 | --- | --- |
-| Fabric | `1.20.1`, `1.21`, `1.21.1`, `1.21.3`, `1.21.4`, `1.21.5`, `1.21.6`, `1.21.7-1.21.8`, `1.21.10`, `1.21.11`, `26.1.2`, `26.2`, `26.3` |
-| NeoForge | `1.21`, `1.21.1`, `1.21.3`, `1.21.4`, `1.21.5`, `1.21.6`, `1.21.7-1.21.8`, `1.21.10`, `1.21.11`, `26.1.2`, `26.2`, `26.3` |
+| Fabric | `1.20.1`, `1.21`, `1.21.1`, `1.21.3`, `1.21.4`, `1.21.5`, `1.21.6`, `1.21.7-1.21.8`, `1.21.10`, `1.21.11`, `26.1.2`, `26.2`, `26.3`, `26.4` |
+| NeoForge | `1.21`, `1.21.1`, `1.21.3`, `1.21.4`, `1.21.5`, `1.21.6`, `1.21.7-1.21.8`, `1.21.10`, `1.21.11`, `26.1.2`, `26.2`, `26.3`, `26.4` |
 | Forge | `1.20.1` |
 Each version is an independent Gradle project. Loader-specific source is kept separate so version-specific APIs, mappings, mixins, and dependencies can evolve independently.
 
@@ -114,7 +123,8 @@ Useful-Ores/
 │   ├── 1.21.11/
 │   ├── 26.1.2/
 │   ├── 26.2/
-│   └── 26.3/
+│   ├── 26.3/
+|   └── 26.4/
 │
 └── neoforge/
 │   ├── 1.21.1-1.21/
@@ -127,7 +137,8 @@ Useful-Ores/
 │   ├── 1.21.11/
 │   ├── 26.1.2/
 │   ├── 26.2/
-│   └── 26.3/
+│   ├── 26.3/
+|   └── 26.4/
 │ 
 └── forge/
     ├── 1.20.1/
@@ -150,11 +161,11 @@ gradle listBuilds
 Generic form:
 
 ```bash
-gradle build -Ploader=fabric -PmcVersion=26.3
+gradle build -Ploader=fabric -PmcVersion=26.4
 ```
 
 ```bash
-gradle build -Ploader=neoforge -PmcVersion=26.3
+gradle build -Ploader=neoforge -PmcVersion=26.4
 ```
 
 The dispatcher prints the exact Minecraft version, loader, project directory, and task being executed.
@@ -164,8 +175,8 @@ The dispatcher prints the exact Minecraft version, loader, project directory, an
 Examples:
 
 ```bash
-gradle buildFabric263
-gradle buildNeoForge263
+gradle buildFabric264
+gradle buildNeoForge264
 
 gradle buildFabric2612
 gradle buildNeoForge2612
@@ -186,14 +197,14 @@ To work on a particular target, enter that project's directory and use its own G
 Example:
 
 ```bash
-cd fabric/26.3
+cd fabric/26.4
 gradle build
 ```
 
 or:
 
 ```bash
-cd neoforge/26.3
+cd neoforge/26.4
 gradle build
 ```
 
@@ -211,4 +222,4 @@ Useful Ores requires GeckoLib. Install the GeckoLib build matching your Minecraf
 
 ## Release line
 
-The public 2.1.9/2.2.0/2.2.1 files include builds for Minecraft 1.20.1, 1.21-1.21.1, 1.21.3-1.21.8, 1.21.10–1.21.11, 26.1.2, 26.2, and 26.3, across Fabric and NeoForge and forge(1.20.1). The 26.3 release is available for both loaders. 
+The public 2.1.9/2.2.0/2.2.1 files include builds for Minecraft 1.20.1, 1.21-1.21.1, 1.21.3-1.21.8, 1.21.10–1.21.11, 26.1.2, 26.2, 26.3, and 26.4 across Fabric and NeoForge and forge(1.20.1). The latest 26.4 release is available for both loaders. 
