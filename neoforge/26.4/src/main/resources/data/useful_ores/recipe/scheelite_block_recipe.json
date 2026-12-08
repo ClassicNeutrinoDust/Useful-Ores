@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:scheelite_block"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "aaa",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": "#c:ingots/scheelite"
+  },
+  "result": {
+    "id": "useful_ores:scheelite_block",
+    "count": 1
+  }
+}

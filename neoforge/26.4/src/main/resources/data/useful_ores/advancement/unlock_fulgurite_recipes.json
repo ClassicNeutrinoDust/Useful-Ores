@@ -1,0 +1,79 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:fulgurite_sword"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:fulgurite_pickaxe"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:fulgurite_axe"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:fulgurite_hoe"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:fulgurite_shovel"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:fulgurite_helmet"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:fulgurite_chestplate"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:fulgurite_leggings"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:fulgurite_boots"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:fulgurite_nugget"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:fulgurite_block"
+    }
+  ],
+  "criteria": {
+    "get_fulgurite_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/fulgurite"
+          }
+        ],
+        "count": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "useful_ores:fulgurite_sword_recipe",
+      "useful_ores:fulgurite_pickaxe_recipe",
+      "useful_ores:fulgurite_axe_recipe",
+      "useful_ores:fulgurite_hoe_recipe",
+      "useful_ores:fulgurite_shovel_recipe",
+      "useful_ores:fulgurite_helmet_recipe",
+      "useful_ores:fulgurite_chestplate_recipe",
+      "useful_ores:fulgurite_leggings_recipe",
+      "useful_ores:fulgurite_boots_recipe",
+      "useful_ores:fulgurite_nugget_recipe",
+      "useful_ores:fulgurite_block_recipe"
+    ]
+  }
+}

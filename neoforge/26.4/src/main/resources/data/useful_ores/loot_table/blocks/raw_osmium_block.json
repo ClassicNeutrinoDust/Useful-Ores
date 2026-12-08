@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "useful_ores:blocks/raw_osmium_block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "useful_ores:raw_osmium_block"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ]
+}

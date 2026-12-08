@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "overlay=none": {
+      "model": "useful_ores:block/fulgurite_ore"
+    },
+    "overlay=sulfur": {
+      "model": "useful_ores:block/fulgurite_ore_sulfur"
+    },
+    "overlay=ice": {
+      "model": "useful_ores:block/fulgurite_ore_ice"
+    }
+  }
+}

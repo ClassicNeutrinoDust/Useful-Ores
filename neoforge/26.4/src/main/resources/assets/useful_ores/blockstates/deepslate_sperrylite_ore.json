@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "overlay=none": {
+      "model": "useful_ores:block/deepslate_sperrylite_ore"
+    },
+    "overlay=sulfur": {
+      "model": "useful_ores:block/deepslate_sperrylite_ore_sulfur"
+    },
+    "overlay=ice": {
+      "model": "useful_ores:block/deepslate_sperrylite_ore_ice"
+    }
+  }
+}

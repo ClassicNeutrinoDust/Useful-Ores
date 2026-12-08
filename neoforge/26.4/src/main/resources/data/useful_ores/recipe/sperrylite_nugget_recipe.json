@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:sperrylite_nugget"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a"
+  ],
+  "key": {
+    "a": "#c:ingots/sperrylite"
+  },
+  "result": {
+    "id": "useful_ores:sperrylite_nugget",
+    "count": 9
+  }
+}
