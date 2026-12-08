@@ -21,7 +21,7 @@ val targets = listOf(
     Target("fabric", "26.1.2", file("fabric/26.1.2")),
     Target("fabric", "26.2", file("fabric/26.2")),
     Target("fabric", "26.3", file("fabric/26.3")),
-    Target("fabric", "26.3", file("fabric/26.4")),
+    Target("fabric", "26.4", file("fabric/26.4")),
     Target("forge", "1.20.1", file("forge/1.20.1")),
     Target("neoforge", "1.21.1-1.21", file("neoforge/1.21.1-1.21")),
     Target("neoforge", "1.21.3", file("neoforge/1.21.3")),
@@ -34,7 +34,7 @@ val targets = listOf(
     Target("neoforge", "26.1.2", file("neoforge/26.1.2")),
     Target("neoforge", "26.2", file("neoforge/26.2")),
     Target("neoforge", "26.3", file("neoforge/26.3")),
-    Target("neoforge", "26.3", file("neoforge/26.4"))
+    Target("neoforge", "26.4", file("neoforge/26.4"))
 )
 
 fun loaderLabel(loader: String): String =
@@ -332,7 +332,7 @@ tasks.register<GradleBuild>("buildFabric263") {
 tasks.register<GradleBuild>("buildFabric264") {
     group = "Useful Ores"
     description = "Build Useful Ores for Fabric Minecraft 26.4."
-    dir = file("fabric/26.3")
+    dir = file("fabric/26.4")
     tasks = listOf("build")
     doFirst {
         printTarget(Target("fabric", "26.4", dir))
@@ -550,10 +550,10 @@ tasks.register<GradleBuild>("buildNeoForge263") {
     }
 }
 
-tasks.register<GradleBuild>("buildNeoForge263") {
+tasks.register<GradleBuild>("buildNeoForge264") {
     group = "Useful Ores"
     description = "Build Useful Ores for NeoForge Minecraft 26.4."
-    dir = file("neoforge/26.3")
+    dir = file("neoforge/26.4")
     tasks = listOf("build")
     doFirst {
         printTarget(Target("neoforge", "26.4", dir))
