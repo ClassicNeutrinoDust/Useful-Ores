@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:ore",
+  "type": "useful_ores:cave_overlay_ore",
   "discard_chance_on_air_exposure": 0.5,
   "size": 9,
   "targets": [
@@ -19,6 +19,34 @@
       "target": {
         "predicate_type": "minecraft:tag_match",
         "tag": "minecraft:deepslate_ore_replaceables"
+      }
+    },
+    {
+      "state": {
+        "id": "useful_ores:nyxium_ore"
+      },
+      "target": {
+        "predicate_type": "minecraft:all_of",
+        "rules": [
+          {
+            "predicate_type": "minecraft:height_match",
+            "min_inclusive": 4,
+            "max_inclusive": 2031
+          },
+          {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:height_specific_ore_replaceables"
+          }
+        ]
+      }
+    },
+    {
+      "state": {
+        "id": "useful_ores:deepslate_nyxium_ore"
+      },
+      "target": {
+        "predicate_type": "minecraft:tag_match",
+        "tag": "minecraft:height_specific_ore_replaceables"
       }
     }
   ]

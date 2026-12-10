@@ -1,3 +1,5 @@
-Vagoneta conducible y autopropulsada con una batería solarita integrada. Funciona en raíles normales, propulsores, de titanio y de solarita.
+Vagoneta montable y autopropulsada con una [Batería solar](Utility/Solar Battery) integrada. Funciona en raíles normales, propulsores, de titanio y [Raíles de solarita](Utility/Solarite Rail).
 
-Mientras la conduces, usa W para acelerar y S para reducir la velocidad. Mantén Mayús y haz clic para abrir los controles y elegir una velocidad predefinida. En rectas alcanza 1,6 bloques por tick (32 bloques por segundo); usa raíles de titanio para curvas más seguras a alta velocidad.
+Al montarla, usa W para acelerar y S para frenar. Mantén Shift e interactúa para abrir los controles de velocidad y elegir un ajuste. En tramos rectos alcanza 1,6 bloques por tick (32 bloques por segundo); usa Raíl de titanio para curvas más seguras a alta velocidad.
+
+Recarga: detén la vagoneta en una parada de carga (un [Raíl de solarita](Utility/Solarite Rail) alimentado por una [Batería solar](Utility/Solar Battery) y una señal externa de redstone) para recargar automáticamente su batería interna antes de relanzarla.

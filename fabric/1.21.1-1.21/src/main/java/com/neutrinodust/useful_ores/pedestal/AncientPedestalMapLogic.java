@@ -175,6 +175,18 @@ public final class AncientPedestalMapLogic {
         return map;
     }
 
+    public static ItemStack createUnresolvedCreativeMap() {
+        ItemStack map = new ItemStack(net.minecraft.world.item.Items.MAP);
+        map.set(ModPedestalComponents.UNRESOLVED_PEDESTAL_MAP, Boolean.TRUE);
+        map.set(net.minecraft.core.component.DataComponents.ITEM_NAME,
+                Component.translatable("filled_map.ancient_pedestal"));
+        map.set(net.minecraft.core.component.DataComponents.LORE,
+                new net.minecraft.world.item.component.ItemLore(java.util.List.of(
+                        Component.literal("Right-click in the Overworld to locate an Ancient Pedestal Chamber")
+                                .withStyle(net.minecraft.ChatFormatting.GRAY))));
+        return map;
+    }
+
     private static long squaredDistance(int originX, int originZ, BlockPos target) {
         long dx = (long) target.getX() - originX;
         long dz = (long) target.getZ() - originZ;

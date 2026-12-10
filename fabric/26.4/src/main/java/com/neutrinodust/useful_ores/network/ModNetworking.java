@@ -18,6 +18,8 @@ public final class ModNetworking {
       PayloadTypeRegistry.serverboundPlay().register(
             SolariteCartSpeedInputPacket.TYPE, SolariteCartSpeedInputPacket.STREAM_CODEC);
       PayloadTypeRegistry.clientboundPlay().register(
+            SyncSelectedRelayPacket.TYPE, SyncSelectedRelayPacket.STREAM_CODEC);
+      PayloadTypeRegistry.clientboundPlay().register(
             SyncGlowingBlocksPacket.TYPE, SyncGlowingBlocksPacket.STREAM_CODEC);
       PayloadTypeRegistry.clientboundPlay().register(
             SyncPhosgenePowderBlocksPacket.TYPE, SyncPhosgenePowderBlocksPacket.STREAM_CODEC);
@@ -42,6 +44,12 @@ public final class ModNetworking {
    }
 
    public static void initClient() {
+      net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
+            SyncSelectedRelayPacket.TYPE,
+            (pkt, context) -> context.client().execute(() ->
+               com.neutrinodust.useful_ores.block.ClientSelectedRelay.update(
+                  pkt.hasSelection(), pkt.dimension(), pkt.posLong())));
+
       net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
             SyncGlowingBlocksPacket.TYPE,
             (pkt, context) -> context.client().execute(() -> {

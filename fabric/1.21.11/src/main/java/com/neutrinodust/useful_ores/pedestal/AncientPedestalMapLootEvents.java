@@ -1,6 +1,14 @@
 package com.neutrinodust.useful_ores.pedestal;
 
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -37,6 +45,43 @@ public final class AncientPedestalMapLootEvents {
                     pedestalChest
             );
             if (!map.isEmpty()) drops.add(map);
+        });
+
+        UseItemCallback.EVENT.register((player, level, hand) -> {
+            ItemStack stack = player.getItemInHand(hand);
+            if (!Boolean.TRUE.equals(stack.get(ModPedestalComponents.UNRESOLVED_PEDESTAL_MAP))) {
+                return InteractionResult.PASS;
+            }
+            if (level.isClientSide()) {
+                return InteractionResult.SUCCESS;
+            }
+            if (!(level instanceof ServerLevel serverLevel) || serverLevel.dimension() != Level.OVERWORLD) {
+                if (player instanceof ServerPlayer sp) {
+                    sp.sendSystemMessage(Component.translatable("message.useful_ores.ancient_pedestal_map.overworld_only"), true);
+                }
+                return InteractionResult.CONSUME;
+            }
+            ItemStack resolved = AncientPedestalMapLogic.createMap(
+                    serverLevel, player.getBlockX(), player.getBlockZ(), false);
+            if (resolved.isEmpty()) {
+                if (player instanceof ServerPlayer sp) {
+                    sp.sendSystemMessage(Component.translatable("message.useful_ores.ancient_pedestal_map.not_found"), true);
+                }
+                return InteractionResult.CONSUME;
+            }
+            serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 0.8f, 1.0f);
+            if (stack.getCount() == 1) {
+                player.setItemInHand(hand, resolved);
+            } else {
+                if (!player.getAbilities().instabuild) {
+                    stack.shrink(1);
+                }
+                if (!player.getInventory().add(resolved)) {
+                    net.minecraft.world.level.block.Block.popResource(serverLevel, player.blockPosition(), resolved);
+                }
+            }
+            return InteractionResult.SUCCESS;
         });
     }
 }

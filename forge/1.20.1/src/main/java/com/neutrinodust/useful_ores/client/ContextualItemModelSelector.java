@@ -1,7 +1,7 @@
 package com.neutrinodust.useful_ores.client;
 
 import com.neutrinodust.useful_ores.attribution.ModDataComponents;
-import com.neutrinodust.useful_ores.xpjar.ArcaniteXpJarBlockEntity;
+import com.neutrinodust.useful_ores.xpjar.ArcaniteXpJarBlock;
 import com.neutrinodust.useful_ores.xpjar.ArcaniteXpJarItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;
@@ -65,10 +65,11 @@ public final class ContextualItemModelSelector {
         }
 
         if ("arcanite_xp_jar".equals(item)) {
-
             int xp = ArcaniteXpJarItem.getStoredXp(stack);
-            int level = Math.max(0, Math.min(7,
-                    Math.round(7.0F * xp / ArcaniteXpJarBlockEntity.MAX_XP)));
+            int level = ArcaniteXpJarBlock.stageForXp(xp);
+            if (context == ItemDisplayContext.GROUND) {
+                return "arcanite_xp_jar_ground_" + level;
+            }
             return "arcanite_xp_jar_icon_" + level;
         }
 

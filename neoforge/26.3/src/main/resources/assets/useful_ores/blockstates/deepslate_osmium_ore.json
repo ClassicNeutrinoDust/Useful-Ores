@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "overlay=none": {
       "model": "useful_ores:block/deepslate_osmium_ore"
+    },
+    "overlay=sulfur": {
+      "model": "useful_ores:block/deepslate_osmium_ore_sulfur"
     }
   }
 }

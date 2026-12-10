@@ -59,8 +59,8 @@ public class UsefulOresMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        Constants.LOG.info("Hello Fabric world!");
 
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents.LOAD.register(LegacySavedDataMigration::onLevelLoad);
         ModConfig.register();
         com.neutrinodust.useful_ores.config.ModConditions.init();
         com.neutrinodust.useful_ores.block.WirelessRedstoneRelayLifecycleEvents.register();

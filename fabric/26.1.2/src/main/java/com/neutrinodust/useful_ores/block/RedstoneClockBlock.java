@@ -112,5 +112,15 @@ public class RedstoneClockBlock extends BaseEntityBlock {
    protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
       return this.getSignal(state, level, pos, direction);
    }
+
+   @Override
+   public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+      if (state.getValue(POWERED)) {
+         double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.25;
+         double y = pos.getY() + 0.45 + random.nextDouble() * 0.15;
+         double z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.25;
+         level.addParticle(new net.minecraft.core.particles.DustParticleOptions(0xFFB833, 0.75F), x, y, z, 0.0, 0.0, 0.0);
+      }
+   }
 }
 

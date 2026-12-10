@@ -1,40 +1,39 @@
 package com.neutrinodust.useful_ores.phosgene;
 
-import net.minecraft.core.BlockPos;
+import com.neutrinodust.useful_ores.network.SyncPhosgenePowderBlocksPacket;
 
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
 public final class ClientPhosgenePowderBlocks {
-    private static final Map<Long, Integer> BLOCKS = Collections.synchronizedMap(new HashMap<>());
+    private static volatile Map<Long, Integer> BLOCKS = Map.of();
+
     private ClientPhosgenePowderBlocks() {}
 
-    public static void fullSync(Iterable<com.neutrinodust.useful_ores.network.SyncPhosgenePowderBlocksPacket.Entry> entries) {
-        synchronized (BLOCKS) {
-            BLOCKS.clear();
-            for (var e : entries) BLOCKS.put(e.position(), e.color());
-        }
+    public static void fullSync(Iterable<SyncPhosgenePowderBlocksPacket.Entry> entries) {
+        Map<Long, Integer> next = new HashMap<>();
+        for (var e : entries) next.put(e.position(), e.color());
+        BLOCKS = Collections.unmodifiableMap(next);
     }
 
-    public static void add(Iterable<com.neutrinodust.useful_ores.network.SyncPhosgenePowderBlocksPacket.Entry> entries) {
-        synchronized (BLOCKS) {
-            for (var e : entries) BLOCKS.put(e.position(), e.color());
-        }
+    public static void add(Iterable<SyncPhosgenePowderBlocksPacket.Entry> entries) {
+        Map<Long, Integer> next = new HashMap<>(BLOCKS);
+        for (var e : entries) next.put(e.position(), e.color());
+        BLOCKS = Collections.unmodifiableMap(next);
     }
 
-    public static void remove(Iterable<com.neutrinodust.useful_ores.network.SyncPhosgenePowderBlocksPacket.Entry> entries) {
-        synchronized (BLOCKS) {
-            for (var e : entries) BLOCKS.remove(e.position());
-        }
+    public static void remove(Iterable<SyncPhosgenePowderBlocksPacket.Entry> entries) {
+        Map<Long, Integer> next = new HashMap<>(BLOCKS);
+        for (var e : entries) next.remove(e.position());
+        BLOCKS = Collections.unmodifiableMap(next);
     }
 
     public static void clear() {
-        synchronized (BLOCKS) { BLOCKS.clear(); }
+        BLOCKS = Map.of();
     }
 
     public static Map<Long, Integer> snapshot() {
-        synchronized (BLOCKS) { return new HashMap<>(BLOCKS); }
+        return BLOCKS;
     }
 }
-

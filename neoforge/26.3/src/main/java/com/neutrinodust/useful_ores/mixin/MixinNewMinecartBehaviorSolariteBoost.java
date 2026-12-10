@@ -43,6 +43,12 @@ public abstract class MixinNewMinecartBehaviorSolariteBoost {
     private void usefulOres$solariteBoost(Vec3 movement, BlockPos pos, BlockState state,
                                            CallbackInfoReturnable<Vec3> cir) {
         AbstractMinecart cart = usefulOres$minecart();
+        if (SolariteRailBlock.isStopper(state)) {
+            com.neutrinodust.useful_ores.solar.SolariteRailPowerTracker.rememberDirection(cart, movement);
+            SolariteRailBlock.snapCartToStopperCenter(cart, pos, state);
+            cir.setReturnValue(Vec3.ZERO);
+            return;
+        }
         if (cart instanceof SolariteBatteryMinecartEntity) return;
         if (!(state.getBlock() instanceof SolariteRailBlock) || !state.getValue(SolariteRailBlock.LIT)) return;
 
@@ -61,6 +67,110 @@ public abstract class MixinNewMinecartBehaviorSolariteBoost {
         double boosted = Math.min(max, speed + 0.10D);
         if (boosted > speed) {
             cir.setReturnValue(movement.scale(boosted / speed));
+        }
+    }
+
+
+    @Inject(method = "stepAlongTrack", at = @At("HEAD"), cancellable = true)
+    private void usefulOres$smoothSlopeStep(BlockPos pos, RailShape shape, double movementLeft,
+                                            CallbackInfoReturnable<Double> cir) {
+        AbstractMinecart cart = usefulOres$minecart();
+        BlockState trackState = cart.level().getBlockState(pos);
+        if (SolariteRailBlock.isStopper(trackState)) {
+            com.neutrinodust.useful_ores.solar.SolariteRailPowerTracker.rememberDirection(cart, cart.getDeltaMovement());
+            SolariteRailBlock.snapCartToStopperCenter(cart, pos, trackState);
+            cir.setReturnValue(0.0D);
+            return;
+        }
+        if (!(cart instanceof SolariteBatteryMinecartEntity)) return;
+        if (!cart.isOnRails() || movementLeft <= 1.0e-5D) return;
+
+        int ux;
+        int uz;
+        switch (shape) {
+            case ASCENDING_EAST -> { ux = 1; uz = 0; }
+            case ASCENDING_WEST -> { ux = -1; uz = 0; }
+            case ASCENDING_SOUTH -> { ux = 0; uz = 1; }
+            case ASCENDING_NORTH -> { ux = 0; uz = -1; }
+            default -> { return; }
+        }
+
+        Vec3 movement = cart.getDeltaMovement();
+        double signedSpeed = movement.x * ux + movement.z * uz;
+        double hSpeed = Math.abs(signedSpeed);
+        if (hSpeed < 1.0e-5D) return;
+
+        boolean goingUphill = signedSpeed > 0.0D;
+        int dx = goingUphill ? ux : -ux;
+        int dz = goingUphill ? uz : -uz;
+
+        BlockPos ahead = goingUphill ? pos.offset(ux, 1, uz) : pos.offset(-ux, 0, -uz);
+        if (!cart.level().getBlockState(ahead).getCollisionShape(cart.level(), ahead).isEmpty()) {
+            return;
+        }
+
+        net.minecraft.world.phys.AABB probe = cart.getBoundingBox().move(dx * 0.25D, goingUphill ? 0.25D : -0.25D, dz * 0.25D);
+        if (!cart.level().getEntities(cart, probe, e -> e.isAlive() && !e.isSpectator()
+                && !cart.hasPassenger(e)
+                && (e instanceof net.minecraft.world.entity.player.Player || e instanceof AbstractMinecart)).isEmpty()) {
+            return;
+        }
+
+        double t = switch (shape) {
+            case ASCENDING_EAST -> cart.getX() - pos.getX();
+            case ASCENDING_WEST -> (pos.getX() + 1.0D) - cart.getX();
+            case ASCENDING_SOUTH -> cart.getZ() - pos.getZ();
+            case ASCENDING_NORTH -> (pos.getZ() + 1.0D) - cart.getZ();
+            default -> 0.0D;
+        };
+
+        double distToExit = Math.max(0.0D, goingUphill ? (1.0D - t) : t);
+        double newT;
+        double remaining;
+        if (movementLeft >= distToExit - 1.0e-6D) {
+            newT = goingUphill ? (1.0D + 1.0e-5D) : -1.0e-5D;
+            remaining = Math.max(0.0D, movementLeft - distToExit);
+        } else {
+            newT = goingUphill ? (t + movementLeft) : (t - movementLeft);
+            remaining = 0.0D;
+        }
+
+        double nx = switch (shape) {
+            case ASCENDING_EAST -> pos.getX() + newT;
+            case ASCENDING_WEST -> (pos.getX() + 1.0D) - newT;
+            default -> pos.getX() + 0.5D;
+        };
+        double nz = switch (shape) {
+            case ASCENDING_SOUTH -> pos.getZ() + newT;
+            case ASCENDING_NORTH -> (pos.getZ() + 1.0D) - newT;
+            default -> pos.getZ() + 0.5D;
+        };
+        double ny = pos.getY() + 0.1D + Math.max(0.0D, Math.min(1.0D, newT));
+
+        cart.setPos(nx, ny, nz);
+        cart.setOnRails(true);
+        cart.horizontalCollision = false;
+        cart.verticalCollision = false;
+        cart.setDeltaMovement(new Vec3(dx * hSpeed, goingUphill ? hSpeed : -hSpeed, dz * hSpeed));
+        cir.setReturnValue(remaining);
+    }
+
+
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void usefulOres$levelOnStopperRail(org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        AbstractMinecart cart = usefulOres$minecart();
+        BlockState state = cart.level().getBlockState(cart.getCurrentBlockPosOrRailBelow());
+        if (SolariteRailBlock.isStopper(state) && state.hasProperty(SolariteRailBlock.SHAPE)) {
+            RailShape shape = state.getValue(SolariteRailBlock.SHAPE);
+            boolean ascending = shape == RailShape.ASCENDING_EAST || shape == RailShape.ASCENDING_WEST
+                    || shape == RailShape.ASCENDING_NORTH || shape == RailShape.ASCENDING_SOUTH;
+            if (!ascending) {
+                cart.setXRot(0.0F);
+                cart.xRotO = 0.0F;
+            }
+            if (cart.level().isClientSide()) {
+                cart.setDeltaMovement(Vec3.ZERO);
+            }
         }
     }
 

@@ -45,7 +45,7 @@ public class SolariteMinecartHudEvents {
         if (target != null) {
             int pct = Math.round(target.getBatteryLevel() * 100f);
             player.displayClientMessage(
-                    Component.literal("Solarite Battery Minecart - Battery: " + pct + "%"), true);
+                    Component.translatable("hud.useful_ores.solarite_minecart.battery", pct), true);
             lastTarget.put(id, currentId);
         } else {
             player.displayClientMessage(Component.empty(), true);

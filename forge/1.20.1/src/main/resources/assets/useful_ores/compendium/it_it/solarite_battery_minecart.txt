@@ -1,3 +1,5 @@
-Carrello guidabile e autonomo con batteria di Solarite integrata. Viaggia su binari normali, alimentati, in titanio e di Solarite.
+Carrello cavalcabile e semovente con [Batteria solare](Utility/Solar Battery) integrata. Funziona su binari normali, alimentati, in titanio e [Binari in solarite](Utility/Solarite Rail).
 
-Mentre sei a bordo, usa W per accelerare e S per rallentare. Tieni premuto Maiusc e interagisci per aprire i controlli e scegliere una velocità preimpostata. In rettilineo raggiunge 1,6 blocchi per tick (32 blocchi al secondo); usa binari in titanio per curve più sicure ad alta velocità.
+Alla guida, usa W per accelerare e S per rallentare. Tieni premuto Shift e interagisci per aprire i controlli di velocità e scegliere un preset. Sul dritto raggiunge 1,6 blocchi per tick (32 blocchi al secondo); usa i Binari in titanio per curve più sicure ad alta velocità.
+
+Ricarica: ferma il carrello su una fermata di ricarica (un [Binario in solarite](Utility/Solarite Rail) alimentato da una [Batteria solare](Utility/Solar Battery) e da un segnale redstone esterno) per ricaricarne automaticamente la batteria interna prima della ripartenza.

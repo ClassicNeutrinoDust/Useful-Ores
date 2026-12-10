@@ -34,6 +34,29 @@ public class ChestLockEvents {
 
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
+        ItemStack heldStack = event.getItemStack();
+        if (heldStack.getItem() instanceof net.minecraft.world.item.BlockItem blockItem
+                && blockItem.getBlock() instanceof ChestBlock chestBlock
+                && !event.getEntity().isSecondaryUseActive()) {
+            BlockPos placePos = state.canBeReplaced() ? pos
+                    : (event.getFace() != null ? pos.relative(event.getFace()) : pos);
+            ChestLockData data = ChestLockData.get(serverLevel);
+            for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                BlockPos adjPos = placePos.relative(dir);
+                BlockState adjState = serverLevel.getBlockState(adjPos);
+                if (adjState.getBlock() == chestBlock) {
+                    ChestLockData.LockEntry adjLock = data.getForContainer(serverLevel, adjPos);
+                    if (adjLock != null && !event.getEntity().getUUID().equals(adjLock.owner())) {
+                        if (event.getEntity() instanceof ServerPlayer sp) {
+                            sp.sendSystemMessage(Component.translatable("message.useful_ores.titanium_lock.locked_deny"), true);
+                        }
+                        event.setCanceled(true);
+                        event.setCancellationResult(InteractionResult.FAIL);
+                        return;
+                    }
+                }
+            }
+        }
         if (!(state.getBlock() instanceof ChestBlock)) return;
 
         Player rawPlayer = event.getEntity();

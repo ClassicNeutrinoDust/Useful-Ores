@@ -1,3 +1,7 @@
-Binario ad alta velocità per il [Carrello con batteria di Solarite](Utility/Solarite Battery Minecart). È sempre diritto e lancia i carrelli in modo diverso dai binari alimentati vanilla. La texture cambia tra giorno e notte.
+Binario ad alta velocità che spinge sia il [Carrello con batteria in solarite](Utility/Solarite Battery Minecart) sia i carrelli normali fino a 32 blocchi al secondo (1,6 blocchi per tick). Rallenta automaticamente i carrelli prima delle salite e li fa rimbalzare in modo pulito contro i blocchi solidi a fine corsa.
 
-Posizionalo lungo il percorso. Un segnale di redstone da un blocco adiacente dà una spinta al carrello. Non ha un selettore di modalità.
+Energia diurna e a batteria: si attiva automaticamente di giorno e si disattiva di notte o al buio. Collega una [Batteria solare](Utility/Solar Battery) carica tramite fino a 8 polveri di redstone per alimentare fino a 8 binari collegati ovunque.
+
+Modalità fermata: applicando un segnale redstone esterno (leva, torcia o ripetitore), il binario diventa una fermata che arresta e centra fluidamente i carrelli provenienti da entrambe le direzioni, ricordandone il verso. Disattivando il segnale, il carrello riparte nella stessa direzione.
+
+Fermata di ricarica: quando un Binario in solarite è alimentato sia da una [Batteria solare](Utility/Solar Battery) sia da un segnale redstone esterno, cambia tonalità e ricarica qualsiasi [Carrello con batteria in solarite](Utility/Solarite Battery Minecart) fermo fino al rilascio.

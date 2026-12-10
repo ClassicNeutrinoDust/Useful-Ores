@@ -1,0 +1,272 @@
+package com.neutrinodust.useful_ores.worldgen;
+
+import com.mojang.serialization.Codec;
+import com.neutrinodust.useful_ores.block.CaveOreBlock;
+import com.neutrinodust.useful_ores.block.CaveOreOverlay;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.SectionPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.BulkSectionAccess;
+import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.levelgen.feature.OreFeature;
+import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
+
+import java.util.BitSet;
+
+public class CaveOverlayOreFeature extends OreFeature {
+
+    public static final TagKey<Biome> SULFUR_BIOMES = TagKey.create(
+            Registries.BIOME, Identifier.fromNamespaceAndPath("useful_ores", "cave_overlay/sulfur"));
+    public static final TagKey<Block> SULFUR_CAVE_INDICATORS = TagKey.create(
+            Registries.BLOCK, Identifier.fromNamespaceAndPath("useful_ores", "sulfur_cave_indicators"));
+
+    private static final int[][] BIOME_OFFSETS_CARDINAL = {
+            {1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}
+    };
+    private static final int[][] BIOME_OFFSETS_DIAGONAL = {
+            {1, 0, 1}, {1, 0, -1}, {-1, 0, 1}, {-1, 0, -1},
+            {1, 1, 0}, {1, -1, 0}, {-1, 1, 0}, {-1, -1, 0}
+    };
+    private static final int[][] XZ_SAMPLE_OFFSETS = {
+            {0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1},
+            {1, 1}, {1, -1}, {-1, 1}, {-1, -1}
+    };
+
+    public CaveOverlayOreFeature(Codec<OreConfiguration> codec) {
+        super(codec);
+    }
+
+    @Override
+    protected boolean doPlace(
+            WorldGenLevel level,
+            RandomSource random,
+            OreConfiguration config,
+            double x0, double x1,
+            double z0, double z1,
+            double y0, double y1,
+            int minX, int minY, int minZ,
+            int width, int height
+    ) {
+        int placed = 0;
+        BitSet placedMask = new BitSet(width * height * width);
+        BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
+        BlockPos.MutableBlockPos biomeScratch = new BlockPos.MutableBlockPos();
+        int count = config.size;
+        double[] spheres = new double[count * 4];
+
+        for (int i = 0; i < count; i++) {
+            float t = (float) i / (float) count;
+            double sx = Mth.lerp(t, x0, x1);
+            double sy = Mth.lerp(t, y0, y1);
+            double sz = Mth.lerp(t, z0, z1);
+            double rScale = random.nextDouble() * count / 16.0;
+            double r = ((Mth.sin((float) Math.PI * t) + 1.0F) * rScale + 1.0) / 2.0;
+            spheres[i * 4] = sx;
+            spheres[i * 4 + 1] = sy;
+            spheres[i * 4 + 2] = sz;
+            spheres[i * 4 + 3] = r;
+        }
+
+        for (int i = 0; i < count - 1; i++) {
+            if (spheres[i * 4 + 3] <= 0.0) continue;
+            for (int j = i + 1; j < count; j++) {
+                if (spheres[j * 4 + 3] <= 0.0) continue;
+                double dx = spheres[i * 4] - spheres[j * 4];
+                double dy = spheres[i * 4 + 1] - spheres[j * 4 + 1];
+                double dz = spheres[i * 4 + 2] - spheres[j * 4 + 2];
+                double dr = spheres[i * 4 + 3] - spheres[j * 4 + 3];
+                if (dr * dr > dx * dx + dy * dy + dz * dz) {
+                    if (dr > 0.0) {
+                        spheres[j * 4 + 3] = -1.0;
+                    } else {
+                        spheres[i * 4 + 3] = -1.0;
+                    }
+                }
+            }
+        }
+
+        int centerX = Mth.floor((x0 + x1) * 0.5);
+        int centerY = Mth.floor((y0 + y1) * 0.5);
+        int centerZ = Mth.floor((z0 + z1) * 0.5);
+
+        boolean veinChecked = false;
+        boolean veinNearSulfur = false;
+
+        try (BulkSectionAccess access = new BulkSectionAccess(level)) {
+            for (int i = 0; i < count; i++) {
+                double r = spheres[i * 4 + 3];
+                if (r < 0.0) continue;
+
+                double sx = spheres[i * 4];
+                double sy = spheres[i * 4 + 1];
+                double sz = spheres[i * 4 + 2];
+
+                int startX = Math.max(Mth.floor(sx - r), minX);
+                int startY = Math.max(Mth.floor(sy - r), minY);
+                int startZ = Math.max(Mth.floor(sz - r), minZ);
+                int endX = Math.max(Mth.floor(sx + r), startX);
+                int endY = Math.max(Mth.floor(sy + r), startY);
+                int endZ = Math.max(Mth.floor(sz + r), startZ);
+
+                for (int x = startX; x <= endX; x++) {
+                    double nx = (x + 0.5 - sx) / r;
+                    if (nx * nx >= 1.0) continue;
+
+                    for (int y = startY; y <= endY; y++) {
+                        double ny = (y + 0.5 - sy) / r;
+                        if (nx * nx + ny * ny >= 1.0) continue;
+
+                        for (int z = startZ; z <= endZ; z++) {
+                            double nz = (z + 0.5 - sz) / r;
+                            if (nx * nx + ny * ny + nz * nz >= 1.0) continue;
+                            if (level.isOutsideBuildHeight(y)) continue;
+
+                            int bitIdx = (x - minX) + (y - minY) * width + (z - minZ) * width * height;
+                            if (placedMask.get(bitIdx)) continue;
+                            placedMask.set(bitIdx);
+
+                            mutablePos.set(x, y, z);
+                            if (!level.ensureCanWrite(mutablePos)) continue;
+
+                            LevelChunkSection section = access.getSection(mutablePos);
+                            if (section == null) continue;
+
+                            int lx = SectionPos.sectionRelative(x);
+                            int ly = SectionPos.sectionRelative(y);
+                            int lz = SectionPos.sectionRelative(z);
+                            BlockState existing = section.getBlockState(lx, ly, lz);
+
+                            for (OreConfiguration.TargetBlockState target : config.targetStates) {
+                                if (OreFeature.canPlaceOre(existing, access::getBlockState, random, config, target, mutablePos)) {
+                                    BlockState toPlace = target.state;
+                                    if (toPlace.getBlock() instanceof CaveOreBlock) {
+                                        if (!veinChecked) {
+                                            veinChecked = true;
+                                            veinNearSulfur = isVeinNearSulfur(level, biomeScratch, centerX, centerY, centerZ);
+                                        }
+                                        if (veinNearSulfur && resolveSulfurOverlay(level, access, mutablePos, biomeScratch)) {
+                                            toPlace = toPlace.setValue(CaveOreBlock.OVERLAY, CaveOreOverlay.SULFUR);
+                                        }
+                                    }
+                                    section.setBlockState(lx, ly, lz, toPlace, false);
+                                    placed++;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return placed > 0;
+    }
+
+    private static boolean isVeinNearSulfur(
+            WorldGenLevel level,
+            BlockPos.MutableBlockPos biomeScratch,
+            int centerX,
+            int centerY,
+            int centerZ
+    ) {
+        for (int[] xz : XZ_SAMPLE_OFFSETS) {
+            Holder<Biome> b = getCachedBiome(level, biomeScratch, centerX + xz[0] * 8, centerY, centerZ + xz[1] * 8);
+            if (b != null && b.is(SULFUR_BIOMES)) return true;
+        }
+        for (int[] xz : new int[][]{{12, 0}, {-12, 0}, {0, 12}, {0, -12}}) {
+            Holder<Biome> b = getCachedBiome(level, biomeScratch, centerX + xz[0], centerY, centerZ + xz[1]);
+            if (b != null && b.is(SULFUR_BIOMES)) return true;
+        }
+        for (int dy : new int[]{-12, -8, -4, 4, 8, 12}) {
+            Holder<Biome> b = getCachedBiome(level, biomeScratch, centerX, centerY + dy, centerZ);
+            if (b != null && b.is(SULFUR_BIOMES)) return true;
+        }
+        return false;
+    }
+
+    private static Holder<Biome> getCachedBiome(WorldGenLevel level, BlockPos.MutableBlockPos scratch, int x, int y, int z) {
+        int clampedY = Math.clamp(y, level.getMinY(), level.getMaxY() - 1);
+        scratch.set(x, clampedY, z);
+        if (!level.ensureCanWrite(scratch)) {
+            return null;
+        }
+        return level.getBiome(scratch);
+    }
+
+    private static boolean resolveSulfurOverlay(
+            WorldGenLevel level,
+            BulkSectionAccess access,
+            BlockPos pos,
+            BlockPos.MutableBlockPos biomeScratch
+    ) {
+        Holder<Biome> centerBiome = getCachedBiome(level, biomeScratch, pos.getX(), pos.getY(), pos.getZ());
+        return (centerBiome != null && centerBiome.is(SULFUR_BIOMES))
+                || hasBiomeNearby3D(level, biomeScratch, pos, SULFUR_BIOMES, 4, true)
+                || hasBiomeNearby3D(level, biomeScratch, pos, SULFUR_BIOMES, 8, true)
+                || hasIndicatorBlockNearby(level, access, pos, SULFUR_CAVE_INDICATORS, 2);
+    }
+
+    private static boolean hasBiomeNearby3D(
+            WorldGenLevel level,
+            BlockPos.MutableBlockPos biomeScratch,
+            BlockPos pos,
+            TagKey<Biome> tag,
+            int radius,
+            boolean includeDiagonals
+    ) {
+        for (int[] off : BIOME_OFFSETS_CARDINAL) {
+            Holder<Biome> b = getCachedBiome(
+                    level, biomeScratch,
+                    pos.getX() + off[0] * radius,
+                    pos.getY() + off[1] * radius,
+                    pos.getZ() + off[2] * radius);
+            if (b != null && b.is(tag)) return true;
+        }
+        if (includeDiagonals) {
+            for (int[] off : BIOME_OFFSETS_DIAGONAL) {
+                Holder<Biome> b = getCachedBiome(
+                        level, biomeScratch,
+                        pos.getX() + off[0] * radius,
+                        pos.getY() + off[1] * radius,
+                        pos.getZ() + off[2] * radius);
+                if (b != null && b.is(tag)) return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean hasIndicatorBlockNearby(
+            WorldGenLevel level,
+            BulkSectionAccess access,
+            BlockPos pos,
+            TagKey<Block> tag,
+            int radius
+    ) {
+        int minY = level.getMinY();
+        int maxY = level.getMaxY() - 1;
+        BlockPos.MutableBlockPos check = new BlockPos.MutableBlockPos();
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dy = -radius; dy <= radius; dy++) {
+                int cy = pos.getY() + dy;
+                if (cy < minY || cy > maxY) continue;
+                for (int dz = -radius; dz <= radius; dz++) {
+                    if (dx == 0 && dy == 0 && dz == 0) continue;
+                    check.set(pos.getX() + dx, cy, pos.getZ() + dz);
+                    if (level.ensureCanWrite(check) && access.getBlockState(check).is(tag)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+}

@@ -51,7 +51,7 @@ public final class PhosgenePowderData extends SavedData {
     );
 
     public static PhosgenePowderData get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(TYPE, "phosgene_powder_blocks");
+        return level.getDataStorage().computeIfAbsent(TYPE, com.neutrinodust.useful_ores.ModSavedData.id(com.neutrinodust.useful_ores.ModSavedData.PHOSGENE_POWDER_BLOCKS));
     }
 
     public Applied get(BlockPos pos) {

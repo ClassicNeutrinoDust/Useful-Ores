@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "useful_ores:fulgurite_electric_trap"
+    },
+    "title": {
+      "translate": "advancements.fulgurite_electric_trap_adv.title"
+    },
+    "description": {
+      "translate": "advancements.fulgurite_electric_trap_adv.descr"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fulgurite_electric_trap_adv_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "useful_ores:fulgurite_electric_trap",
+            "count": {
+              "min": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "useful_ores:fulgurite_ore_adv",
+  "rewards": {
+    "experience": 15
+  }
+}

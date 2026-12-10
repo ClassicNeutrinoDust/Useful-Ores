@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "overlay=none": {
       "model": "useful_ores:block/nyxium_ore"
+    },
+    "overlay=sulfur": {
+      "model": "useful_ores:block/nyxium_ore_sulfur"
     }
   }
 }

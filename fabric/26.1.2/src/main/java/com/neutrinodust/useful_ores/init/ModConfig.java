@@ -70,9 +70,10 @@ public class ModConfig {
     }
 
     public static final class BooleanValue {
-        private final boolean value;
+        private boolean value;
         BooleanValue(boolean value) { this.value = value; }
         public Boolean get() { return value; }
+        public void set(boolean value) { this.value = value; }
     }
 
     public static class MaterialEntries {

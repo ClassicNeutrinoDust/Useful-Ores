@@ -31,6 +31,7 @@ public class CompendiumTextLoader {
             case "it" -> "it_it";
             case "ru" -> "ru_ru";
             case "zh" -> "zh_cn";
+            case "uk" -> "ru_ru";
             case "en" -> "en_us";
             default -> "en_us";
          };

@@ -318,6 +318,22 @@ public class NyxiumDarkBarrierBlockEntity extends BlockEntity implements softwar
    }
 
    @Override
+   public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+      if (this.level instanceof ServerLevel serverLevel && !this.pending.isEmpty()) {
+         for (PendingConversion conversion : this.pending) {
+            for (ItemStack stack : conversion.results()) {
+               if (!stack.isEmpty()) {
+                  net.minecraft.world.Containers.dropItemStack(
+                     serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack.copy());
+               }
+            }
+         }
+         this.pending.clear();
+      }
+      super.preRemoveSideEffects(pos, state);
+   }
+
+   @Override
    public ClientboundBlockEntityDataPacket getUpdatePacket() {
       return ClientboundBlockEntityDataPacket.create(this);
    }

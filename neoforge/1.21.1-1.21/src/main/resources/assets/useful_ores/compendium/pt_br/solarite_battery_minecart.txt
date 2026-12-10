@@ -1,3 +1,5 @@
-Vagoneta dirigível e autopropulsada com uma Bateria de Solarite integrada. Funciona em trilhos comuns, energizados, de titânio e de Solarite.
+Carrinho montável e autopropelido com [Bateria solar](Utility/Solar Battery) integrada. Roda em trilhos normais, elétricos, de titânio e [Trilhos de solarita](Utility/Solarite Rail).
 
-Enquanto estiver pilotando, use W para acelerar e S para reduzir a velocidade. Segure Shift e interaja para abrir os controles e escolher uma velocidade predefinida. Em trechos retos, chega a 1,6 bloco por tick (32 blocos por segundo); use trilhos de titânio para curvas mais seguras em alta velocidade.
+Ao andar, use W para acelerar e S para desacelerar. Segure Shift e interaja para abrir os controles de velocidade e escolher uma predefinição. Em linha reta atinge 1,6 bloco por tick (32 blocos por segundo); use Trilho de titânio para curvas mais seguras em alta velocidade.
+
+Recarga: pare o carrinho em uma parada de recarga (um [Trilho de solarita](Utility/Solarite Rail) alimentado por uma [Bateria solar](Utility/Solar Battery) e um sinal externo de redstone) para recarregar automaticamente sua bateria interna antes de relançar.

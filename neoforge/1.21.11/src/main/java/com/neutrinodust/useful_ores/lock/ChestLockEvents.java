@@ -34,14 +34,38 @@ public class ChestLockEvents {
 
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
+        Player rawPlayer = event.getEntity();
+        ItemStack stack = event.getItemStack();
+
+        if (stack.getItem() instanceof net.minecraft.world.item.BlockItem blockItem
+                && blockItem.getBlock() instanceof ChestBlock chestBlock
+                && !rawPlayer.isSecondaryUseActive()
+                && event.getFace() != null) {
+            BlockPos placePos = state.canBeReplaced() ? pos : pos.relative(event.getFace());
+            ChestLockData data = ChestLockData.get(serverLevel);
+            for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                BlockPos adjPos = placePos.relative(dir);
+                BlockState adjState = serverLevel.getBlockState(adjPos);
+                if (adjState.getBlock() == chestBlock) {
+                    ChestLockData.LockEntry adjLock = data.getForContainer(serverLevel, adjPos);
+                    if (adjLock != null && !rawPlayer.getUUID().equals(adjLock.owner())) {
+                        if (rawPlayer instanceof ServerPlayer sp) {
+                            sp.sendSystemMessage(Component.translatable("message.useful_ores.titanium_lock.locked_deny"), true);
+                        }
+                        event.setCanceled(true);
+                        event.setCancellationResult(InteractionResult.FAIL);
+                        return;
+                    }
+                }
+            }
+        }
+
         if (!(state.getBlock() instanceof ChestBlock)) return;
 
-        Player rawPlayer = event.getEntity();
         if (!(rawPlayer instanceof ServerPlayer player)) return;
 
         ChestLockData data = ChestLockData.get(serverLevel);
         ChestLockData.LockEntry rec = data.getForContainer(serverLevel, pos);
-        ItemStack stack = event.getItemStack();
 
         if (rec == null) {
             if (stack.getItem() instanceof TitaniumLockItem) {

@@ -52,6 +52,37 @@ public class ModEntities {
          .build(key)
    );
 
+
+   public static final EntityType<com.neutrinodust.useful_ores.item.ScheeliteArrowItem.ScheeliteArrow> SCHEELITE_ARROW = register(
+      "scheelite_arrow",
+      key -> EntityType.Builder.<com.neutrinodust.useful_ores.item.ScheeliteArrowItem.ScheeliteArrow>of(
+            com.neutrinodust.useful_ores.item.ScheeliteArrowItem.ScheeliteArrow::new, MobCategory.MISC)
+         .sized(0.5F, 0.5F)
+         .clientTrackingRange(4)
+         .updateInterval(20)
+         .build(key)
+   );
+
+   public static final EntityType<com.neutrinodust.useful_ores.item.ArcaniteArrowItem.ArcaniteArrow> ARCANITE_ARROW = register(
+      "arcanite_arrow",
+      key -> EntityType.Builder.<com.neutrinodust.useful_ores.item.ArcaniteArrowItem.ArcaniteArrow>of(
+            com.neutrinodust.useful_ores.item.ArcaniteArrowItem.ArcaniteArrow::new, MobCategory.MISC)
+         .sized(0.5F, 0.5F)
+         .clientTrackingRange(4)
+         .updateInterval(20)
+         .build(key)
+   );
+
+   public static final EntityType<com.neutrinodust.useful_ores.item.NyxiumArrowItem.NyxiumArrow> NYXIUM_ARROW = register(
+      "nyxium_arrow",
+      key -> EntityType.Builder.<com.neutrinodust.useful_ores.item.NyxiumArrowItem.NyxiumArrow>of(
+            com.neutrinodust.useful_ores.item.NyxiumArrowItem.NyxiumArrow::new, MobCategory.MISC)
+         .sized(0.5F, 0.5F)
+         .clientTrackingRange(4)
+         .updateInterval(20)
+         .build(key)
+   );
+
    private static <T extends net.minecraft.world.entity.Entity> EntityType<T> register(
       String name, java.util.function.Function<ResourceKey<EntityType<?>>, EntityType<T>> builder
    ) {

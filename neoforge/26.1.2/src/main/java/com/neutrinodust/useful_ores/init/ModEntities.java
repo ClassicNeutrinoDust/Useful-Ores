@@ -54,6 +54,34 @@ public class ModEntities {
             .build(ResourceKey.create(Registries.ENTITY_TYPE,
                Identifier.fromNamespaceAndPath("useful_ores", "nyxiumnite_cube_projectile"))));
 
+
+   public static final DeferredHolder<EntityType<?>, EntityType<com.neutrinodust.useful_ores.item.ScheeliteArrowItem.ScheeliteArrow>> SCHEELITE_ARROW =
+      ENTITY_TYPES.register("scheelite_arrow",
+         () -> EntityType.Builder.<com.neutrinodust.useful_ores.item.ScheeliteArrowItem.ScheeliteArrow>of(
+               com.neutrinodust.useful_ores.item.ScheeliteArrowItem.ScheeliteArrow::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(4)
+            .updateInterval(20)
+            .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("useful_ores", "scheelite_arrow"))));
+
+   public static final DeferredHolder<EntityType<?>, EntityType<com.neutrinodust.useful_ores.item.ArcaniteArrowItem.ArcaniteArrow>> ARCANITE_ARROW =
+      ENTITY_TYPES.register("arcanite_arrow",
+         () -> EntityType.Builder.<com.neutrinodust.useful_ores.item.ArcaniteArrowItem.ArcaniteArrow>of(
+               com.neutrinodust.useful_ores.item.ArcaniteArrowItem.ArcaniteArrow::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(4)
+            .updateInterval(20)
+            .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("useful_ores", "arcanite_arrow"))));
+
+   public static final DeferredHolder<EntityType<?>, EntityType<com.neutrinodust.useful_ores.item.NyxiumArrowItem.NyxiumArrow>> NYXIUM_ARROW =
+      ENTITY_TYPES.register("nyxium_arrow",
+         () -> EntityType.Builder.<com.neutrinodust.useful_ores.item.NyxiumArrowItem.NyxiumArrow>of(
+               com.neutrinodust.useful_ores.item.NyxiumArrowItem.NyxiumArrow::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(4)
+            .updateInterval(20)
+            .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("useful_ores", "nyxium_arrow"))));
+
    public static void init(IEventBus bus) {
       ENTITY_TYPES.register(bus);
    }

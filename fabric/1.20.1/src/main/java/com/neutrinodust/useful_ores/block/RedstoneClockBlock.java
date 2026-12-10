@@ -117,4 +117,14 @@ public class RedstoneClockBlock extends BaseEntityBlock {
     public net.minecraft.world.InteractionResult use(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
         return useWithoutItem(state, level, pos, player, hit);
     }
+
+   @Override
+   public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+      if (state.getValue(POWERED)) {
+         double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.25;
+         double y = pos.getY() + 0.45 + random.nextDouble() * 0.15;
+         double z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.25;
+         level.addParticle(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1.0F, 0.72F, 0.20F), 0.75F), x, y, z, 0.0, 0.0, 0.0);
+      }
+   }
 }

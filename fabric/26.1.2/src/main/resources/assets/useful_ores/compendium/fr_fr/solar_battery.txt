@@ -1,3 +1,11 @@
-Batterie rechargeable pour le [fourneau de solarite](Utility/Solarite Furnace) et les autres machines Solarite compatibles. Elle conserve sa charge entre deux utilisations.
+Batterie rechargeable pour le [Four en solarite](Utility/Solarite Furnace), les réseaux de [Rail en solarite](Utility/Solarite Rail) et les autres machines en solarite. Elle conserve sa charge lorsqu’elle est cassée et récupérée.
 
-Rechargez-la avec le système solaire du mod, puis placez-la dans une machine compatible. Elle sert aussi à fabriquer le [wagonnet à batterie de solarite](Utility/Solarite Battery Minecart).
+Recharge : placez-la à ciel ouvert pendant une journée dégagée pour la charger au soleil (des particules apparaissent pendant la charge).
+
+Alimentation directe : placée directement à côté d’un bloc d’un [Four en solarite](Utility/Solarite Furnace), elle lui transfère automatiquement son énergie.
+
+Alimentation des rails : reliez une Batterie solaire chargée à un [Rail en solarite](Utility/Solarite Rail) avec jusqu’à 8 poudres de redstone. La poudre s’allume et alimente jusqu’à 8 rails connectés, les gardant actifs la nuit, sous terre ou dans d’autres dimensions. Un signal redstone externe sur la batterie met cette sortie en pause.
+
+Stations de recharge : lorsqu’un Rail en solarite alimenté par batterie reçoit aussi un signal redstone externe, il devient un arrêt de recharge qui immobilise et recharge tout [Wagonnet à batterie en solarite](Utility/Solarite Battery Minecart) stationné dessus.
+
+Elle sert aussi à fabriquer le [Wagonnet à batterie en solarite](Utility/Solarite Battery Minecart).

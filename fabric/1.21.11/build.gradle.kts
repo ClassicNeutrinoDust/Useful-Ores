@@ -5,7 +5,7 @@ plugins {
 }
 
 val modId = "useful_ores"
-val modVersion = project.findProperty("mod_version") as String? ?: "2.2.1+mc1.21.11"
+val modVersion = project.findProperty("mod_version") as String? ?: "2.2.2-1.21.11"
 val minecraftVersion = project.findProperty("minecraft_version") as String? ?: "1.21.11"
 val loaderVersion = project.findProperty("loader_version") as String? ?: "0.18.4"
 val fabricApiVersion = project.findProperty("fabric_api_version") as String? ?: "0.141.5+1.21.11"

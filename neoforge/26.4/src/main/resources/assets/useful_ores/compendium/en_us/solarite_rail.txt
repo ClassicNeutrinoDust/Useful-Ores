@@ -1,3 +1,7 @@
-A high-speed rail for the [Solarite Battery Minecart](Utility/Solarite Battery Minecart). It stays straight and launches carts differently from vanilla powered rails. Its texture changes between day and night.
+A high-speed rail that boosts both the [Solarite Battery Minecart](Utility/Solarite Battery Minecart) and normal minecarts up to 32 blocks per second (1.6 blocks per tick). It automatically slows carts safely before ascending slopes and cleanly rebounds carts off solid dead-end blocks.
 
-Place it in a rail line. A redstone signal from a neighboring block gives the cart a launch push. It has no mode switch.
+Daytime & battery power: the rail activates automatically during daytime and deactivates at night or in darkness. Connect a charged [Solar Battery](Utility/Solar Battery) via up to 8 Redstone Dust to keep up to 8 connected Solarite Rails powered anywhere.
+
+Stopper mode: applying an external redstone signal (such as a lever, torch or repeater) switches the rail into a Stopper that smoothly halts and centers incoming minecarts from either direction while remembering their travel direction. Turning the signal off relaunches the cart in the same direction.
+
+Charging Stopper: when a Solarite Rail is powered by both a [Solar Battery](Utility/Solar Battery) and an external redstone signal, its texture hue shifts and it acts as a Charging Stopper, recharging any [Solarite Battery Minecart](Utility/Solarite Battery Minecart) stopped on it until released.

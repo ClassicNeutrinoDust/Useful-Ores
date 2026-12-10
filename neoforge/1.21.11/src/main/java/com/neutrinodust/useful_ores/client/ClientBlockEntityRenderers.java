@@ -44,6 +44,9 @@ public class ClientBlockEntityRenderers {
         event.registerBlockEntityRenderer(ModBlockEntities.DARK_WORMHOLE_PORTAL.get(), (BlockEntityRendererProvider) ctx -> new GeoBlockRenderer(new DarkWormholePortalGeoModel()));
 
         event.registerEntityRenderer(ModEntities.NYXIUMNITE_CUBE_PROJECTILE.get(), NyxiumniteCubeProjectileRenderer::new);
+        event.registerEntityRenderer(ModEntities.SCHEELITE_ARROW.get(), ctx -> new CustomArrowRenderer<>(ctx, net.minecraft.resources.Identifier.fromNamespaceAndPath("useful_ores", "textures/entity/projectiles/scheelite_arrow.png")));
+        event.registerEntityRenderer(ModEntities.ARCANITE_ARROW.get(), ctx -> new CustomArrowRenderer<>(ctx, net.minecraft.resources.Identifier.fromNamespaceAndPath("useful_ores", "textures/entity/projectiles/arcanite_arrow.png")));
+        event.registerEntityRenderer(ModEntities.NYXIUM_ARROW.get(), ctx -> new CustomArrowRenderer<>(ctx, net.minecraft.resources.Identifier.fromNamespaceAndPath("useful_ores", "textures/entity/projectiles/nyxium_arrow.png")));
     }
 
     @SubscribeEvent

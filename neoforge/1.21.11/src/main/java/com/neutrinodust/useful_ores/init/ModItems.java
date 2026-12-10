@@ -672,7 +672,8 @@ public class ModItems {
          .strength(0.4F)
          .sound(SoundType.STONE)
          .noCollision()
-         .isRedstoneConductor((state, level, pos) -> false),
+         .isRedstoneConductor((state, level, pos) -> false)
+         .lightLevel(state -> state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED) ? 7 : 0),
       new Properties()
    );
 
@@ -683,7 +684,8 @@ public class ModItems {
          .strength(0.4F)
          .sound(SoundType.STONE)
          .noCollision()
-         .isRedstoneConductor((state, level, pos) -> false),
+         .isRedstoneConductor((state, level, pos) -> false)
+         .lightLevel(state -> state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED) ? 7 : 0),
       new Properties()
    );
 
@@ -870,6 +872,7 @@ public class ModItems {
          .strength(0.5F)
          .sound(SoundType.METAL)
          .noLootTable()
+         .lightLevel(s -> s.getValue(com.neutrinodust.useful_ores.solar.SolarBatteryBlock.CHARGE) * 2)
    );
 
    public static final DeferredItem<Item> SOLAR_BATTERY = ModRegisters.registerItem(
@@ -899,6 +902,7 @@ public class ModItems {
          .sound(SoundType.GLASS)
          .noLootTable()
          .noOcclusion()
+         .lightLevel(s -> s.getValue(com.neutrinodust.useful_ores.xpjar.ArcaniteXpJarBlock.FILL_STAGE) * 2)
    );
 
    public static final DeferredItem<Item> ARCANITE_XP_JAR = ModRegisters.registerItem(

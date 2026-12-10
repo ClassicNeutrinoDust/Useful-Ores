@@ -1,5 +1,6 @@
 package com.neutrinodust.useful_ores.client;
 
+import com.neutrinodust.useful_ores.block.ClientSelectedRelay;
 import com.neutrinodust.useful_ores.block.WirelessRedstoneRelayBlock;
 import com.neutrinodust.useful_ores.block.WirelessRedstoneRelayBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -13,6 +14,8 @@ public class WirelessRedstoneRelayGlowRenderer implements BlockEntityRenderer121
 
     private static final Identifier GEM_ON_TEXTURE = Identifier.fromNamespaceAndPath(
             "useful_ores", "textures/block/wireless_redstone_relay_gem_on2.png");
+    private static final Identifier SELECTION_TEXTURE = Identifier.fromNamespaceAndPath(
+            "useful_ores", "textures/misc/relay_selection_glow.png");
 
     private static final int R = 210, G = 230, B = 255, A = 235;
 
@@ -22,6 +25,9 @@ public class WirelessRedstoneRelayGlowRenderer implements BlockEntityRenderer121
     @Override
     public void render(WirelessRedstoneRelayBlockEntity relay, float partialTick, PoseStack poseStack,
                         SubmitNodeBufferSource bufferSource, int packedLight, int packedOverlay) {
+        if (ClientSelectedRelay.isSelected(relay.getLevel(), relay.getBlockPos())) {
+            GlowCubeUtil.renderSelectionOutline(bufferSource, SELECTION_TEXTURE);
+        }
         BlockState state = relay.getBlockState();
         if (!state.hasProperty(WirelessRedstoneRelayBlock.POWERED) || !state.getValue(WirelessRedstoneRelayBlock.POWERED)) {
             return;
@@ -29,4 +35,3 @@ public class WirelessRedstoneRelayGlowRenderer implements BlockEntityRenderer121
         GlowCubeUtil.renderCoreGlow(bufferSource, GEM_ON_TEXTURE, R, G, B, A);
     }
 }
-

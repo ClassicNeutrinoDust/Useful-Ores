@@ -60,7 +60,6 @@ public class UsefulOresMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        Constants.LOG.info("Hello Fabric world!");
 
         ModConfig.register();
         com.neutrinodust.useful_ores.config.ModConditions.init();
@@ -88,6 +87,8 @@ public class UsefulOresMod implements ModInitializer {
         ModFarseekerRecipes.init();
         FarseekerLootEvents.register();
         com.neutrinodust.useful_ores.pedestal.AncientPedestalMapLootFunction.init();
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents.LOAD.register(LegacySavedDataMigration::onLevelLoad);
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTING.register(LegacySavedDataMigration::migrateServer);
         AncientPedestalMapLootEvents.register();
 
         OreDropLootEvents.register();

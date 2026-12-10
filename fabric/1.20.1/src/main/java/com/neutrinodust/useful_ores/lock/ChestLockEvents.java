@@ -32,13 +32,34 @@ public class ChestLockEvents {
 
         BlockPos pos = hitResult.getBlockPos();
         BlockState state = level.getBlockState(pos);
+        ItemStack stack = player.getItemInHand(hand);
+
+        if (stack.getItem() instanceof net.minecraft.world.item.BlockItem blockItem
+                && blockItem.getBlock() instanceof ChestBlock chestBlock
+                && !player.isSecondaryUseActive()) {
+            BlockPos placePos = state.canBeReplaced() ? pos : pos.relative(hitResult.getDirection());
+            ChestLockData data = ChestLockData.get(serverLevel);
+            for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                BlockPos adjPos = placePos.relative(dir);
+                BlockState adjState = serverLevel.getBlockState(adjPos);
+                if (adjState.getBlock() == chestBlock) {
+                    ChestLockData.LockEntry adjLock = data.getForContainer(serverLevel, adjPos);
+                    if (adjLock != null && !player.getUUID().equals(adjLock.owner())) {
+                        if (player instanceof ServerPlayer sp) {
+                            sp.displayClientMessage(Component.translatable("message.useful_ores.titanium_lock.locked_deny"), true);
+                        }
+                        return InteractionResult.FAIL;
+                    }
+                }
+            }
+        }
+
         if (!(state.getBlock() instanceof ChestBlock)) return InteractionResult.PASS;
 
         if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResult.PASS;
 
         ChestLockData data = ChestLockData.get(serverLevel);
         ChestLockData.LockEntry rec = data.getForContainer(serverLevel, pos);
-        ItemStack stack = player.getItemInHand(hand);
 
         if (rec == null) {
             if (stack.getItem() instanceof TitaniumLockItem) {

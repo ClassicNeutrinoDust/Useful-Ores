@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "item": "useful_ores:ancient_pedestal"
+    },
+    "title": {
+      "translate": "advancements.ancient_pedestal_adv.title"
+    },
+    "description": {
+      "translate": "advancements.ancient_pedestal_adv.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ancient_pedestal_adv_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "useful_ores:ancient_pedestal"
+            ],
+            "count": {
+              "min": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "useful_ores:mod_achievement",
+  "rewards": {
+    "experience": 35
+  }
+}

@@ -36,7 +36,7 @@ public class BlastproofBlockData extends SavedData {
 
    public static BlastproofBlockData get(ServerLevel level) {
       DimensionDataStorage storage = level.getDataStorage();
-      return TYPE.get(storage, "blastproof_blocks");
+      return TYPE.get(storage, com.neutrinodust.useful_ores.ModSavedData.id(com.neutrinodust.useful_ores.ModSavedData.BLASTPROOF_BLOCKS));
    }
 
    public void markBlastproof(BlockPos pos) {

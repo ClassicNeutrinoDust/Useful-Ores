@@ -61,7 +61,7 @@ public final class AncientPedestalMapLootEvents {
         }
         if (!(level instanceof ServerLevel serverLevel) || serverLevel.dimension() != Level.OVERWORLD) {
             if (player instanceof ServerPlayer sp) {
-                sp.sendSystemMessage(Component.literal("Ancient Pedestal Map must be opened in the Overworld"), true);
+                sp.sendSystemMessage(Component.translatable("message.useful_ores.ancient_pedestal_map.overworld_only"), true);
             }
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.CONSUME);
@@ -71,7 +71,7 @@ public final class AncientPedestalMapLootEvents {
                 serverLevel, player.getBlockX(), player.getBlockZ(), false);
         if (resolved.isEmpty()) {
             if (player instanceof ServerPlayer sp) {
-                sp.sendSystemMessage(Component.literal("No Ancient Pedestal Chamber found nearby"), true);
+                sp.sendSystemMessage(Component.translatable("message.useful_ores.ancient_pedestal_map.not_found"), true);
             }
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.CONSUME);

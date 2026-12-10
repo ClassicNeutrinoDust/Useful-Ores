@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "item": "useful_ores:nyxium_dark_barrier"
+    },
+    "title": {
+      "translate": "advancements.nyxium_dark_barrier_adv.title"
+    },
+    "description": {
+      "translate": "advancements.nyxium_dark_barrier_adv.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "nyxium_dark_barrier_adv_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "useful_ores:nyxium_dark_barrier"
+            ],
+            "count": {
+              "min": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "useful_ores:nyxium_ore_adv",
+  "rewards": {
+    "experience": 30
+  }
+}

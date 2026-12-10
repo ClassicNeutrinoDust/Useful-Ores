@@ -20,5 +20,22 @@ public class CompendiumBookItem extends Item {
       }
       return InteractionResult.SUCCESS;
    }
-}
 
+   @Override
+   public InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context) {
+      Player player = context.getPlayer();
+      if (player != null && player.isShiftKeyDown()) {
+         Level level = context.getLevel();
+         var block = level.getBlockState(context.getClickedPos()).getBlock();
+         String blockId = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).toString();
+         if (blockId.startsWith("useful_ores:")) {
+            if (level.isClientSide()) {
+               com.neutrinodust.useful_ores.client.CompendiumClientHelper.openBookForId(blockId);
+               return InteractionResult.CONSUME;
+            }
+            return InteractionResult.SUCCESS;
+         }
+      }
+      return super.useOn(context);
+   }
+}

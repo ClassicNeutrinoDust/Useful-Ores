@@ -174,6 +174,14 @@ public final class AncientPedestalMapLogic {
         return map;
     }
 
+    public static ItemStack createUnresolvedCreativeMap() {
+        ItemStack map = new ItemStack(net.minecraft.world.item.Items.MAP);
+        ModPedestalComponents.UNRESOLVED_PEDESTAL_MAP.set(map, Boolean.TRUE);
+        map.setHoverName(Component.translatable("filled_map.ancient_pedestal")
+                .withStyle(style -> style.withItalic(false)));
+        return map;
+    }
+
     private static long squaredDistance(int originX, int originZ, BlockPos target) {
         long dx = (long) target.getX() - originX;
         long dz = (long) target.getZ() - originZ;

@@ -1,0 +1,18 @@
+{
+  "parent": "useful_ores:block/arcanite_xp_jar_0",
+  "display": {
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    }
+  },
+  "render_type": "minecraft:translucent"
+}

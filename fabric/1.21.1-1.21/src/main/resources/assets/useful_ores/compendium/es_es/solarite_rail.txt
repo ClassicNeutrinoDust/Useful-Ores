@@ -1,3 +1,7 @@
-Raíl de alta velocidad para la [Vagoneta con batería de solarita](Utility/Solarite Battery Minecart). Siempre es recto y acelera las vagonetas de forma distinta a los raíles propulsores normales. Su textura cambia entre el día y la noche.
+Raíl de alta velocidad que impulsa tanto la [Vagoneta con batería de solarita](Utility/Solarite Battery Minecart) como las vagonetas normales hasta 32 bloques por segundo (1,6 bloques por tick). Reduce la velocidad de forma segura antes de las pendientes ascendentes y hace rebotar limpiamente las vagonetas en bloques sólidos al final de la vía.
 
-Colócalo en una vía. Una señal de redstone desde un bloque adyacente da un impulso a la vagoneta. No tiene selector de modo.
+Energía solar y por batería: se activa automáticamente de día y se apaga de noche o en la oscuridad. Conecta una [Batería solar](Utility/Solar Battery) cargada con hasta 8 polvos de redstone para mantener activos hasta 8 raíles conectados en cualquier lugar.
+
+Modo parada: aplicar una señal externa de redstone (palanca, antorcha o repetidor) convierte el raíl en un tope que frena y centra suavemente las vagonetas que llegan desde cualquier dirección, recordando su sentido. Al apagar la señal, relanza la vagoneta en la misma dirección.
+
+Parada de carga: cuando un Raíl de solarita recibe energía de una [Batería solar](Utility/Solar Battery) y a la vez una señal externa de redstone, su tono de textura cambia y recarga cualquier [Vagoneta con batería de solarita](Utility/Solarite Battery Minecart) detenida hasta soltarla.

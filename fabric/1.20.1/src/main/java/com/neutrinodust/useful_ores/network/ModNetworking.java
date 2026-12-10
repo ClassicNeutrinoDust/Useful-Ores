@@ -93,6 +93,9 @@ public final class ModNetworking {
          }
       });
 
+      onClient(SyncSelectedRelayPacket.ID, SyncSelectedRelayPacket::read, pkt ->
+         com.neutrinodust.useful_ores.block.ClientSelectedRelay.update(pkt.hasSelection(), pkt.dimension(), pkt.posLong()));
+
       onClient(SyncLockedChestsPacket.ID, SyncLockedChestsPacket::read, pkt -> {
          switch (pkt.mode()) {
             case FULL -> ClientLockedChests.fullSync(pkt.positions());

@@ -1,3 +1,7 @@
-Trilho de alta velocidade para o [Vagão com Bateria de Solarite](Utility/Solarite Battery Minecart). Ele é sempre reto e impulsiona as vagonetas de forma diferente dos trilhos energizados comuns. A textura muda entre dia e noite.
+Trilho de alta velocidade que impulsiona tanto o [Carrinho com bateria de solarita](Utility/Solarite Battery Minecart) quanto carrinhos normais até 32 blocos por segundo (1,6 bloco por tick). Reduz a velocidade automaticamente antes de subidas e faz o carrinho ricochetear de forma limpa em blocos sólidos no fim da linha.
 
-Coloque-o na linha de trilhos. Um sinal de redstone vindo de um bloco adjacente dá um impulso à vagoneta. Não há seletor de modo.
+Energia diurna e por bateria: ativa automaticamente durante o dia e desativa à noite ou no escuro. Conecte uma [Bateria solar](Utility/Solar Battery) carregada com até 8 pós de redstone para manter até 8 trilhos conectados ativos em qualquer lugar.
+
+Modo parada: aplicar um sinal externo de redstone (alavanca, tocha ou repetidor) transforma o trilho em um bloqueador que para e centraliza suavemente carrinhos vindos de qualquer direção, lembrando o sentido. Ao desligar o sinal, relança o carrinho na mesma direção.
+
+Parada de recarga: quando um Trilho de solarita é alimentado ao mesmo tempo por uma [Bateria solar](Utility/Solar Battery) e por um sinal externo de redstone, sua tonalidade muda e ele recarrega qualquer [Carrinho com bateria de solarita](Utility/Solarite Battery Minecart) parado até ser liberado.

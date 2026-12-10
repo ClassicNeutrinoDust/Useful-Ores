@@ -44,4 +44,9 @@ public final class ClientPacketHandlers {
             case REMOVE -> ClientPhosgenePowderBlocks.remove(packet.entries());
         }
     }
+
+    public static void handleSelectedRelay(com.neutrinodust.useful_ores.network.SyncSelectedRelayPacket packet) {
+        com.neutrinodust.useful_ores.block.ClientSelectedRelay.update(
+                packet.hasSelection(), packet.dimension(), packet.posLong());
+    }
 }

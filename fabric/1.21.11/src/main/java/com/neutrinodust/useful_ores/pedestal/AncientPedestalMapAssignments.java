@@ -1,8 +1,8 @@
 package com.neutrinodust.useful_ores.pedestal;
 
+import com.neutrinodust.useful_ores.ModSavedData;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
@@ -27,7 +27,7 @@ public final class AncientPedestalMapAssignments extends SavedData {
     );
 
     public static final SavedDataType<AncientPedestalMapAssignments> TYPE = new SavedDataType<>(
-            Identifier.fromNamespaceAndPath("useful_ores", "ancient_pedestal_map_assignments").toString(),
+            ModSavedData.id(ModSavedData.ANCIENT_PEDESTAL_MAP_ASSIGNMENTS),
             AncientPedestalMapAssignments::new,
             CODEC,
             null

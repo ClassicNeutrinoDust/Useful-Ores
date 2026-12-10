@@ -244,5 +244,17 @@ public class ArcaniteXpJarBlock extends BaseEntityBlock {
         SoundEvents.GLASS.breakSound().ifPresent(s ->
                 level.playSound(null, pos, s.value(), SoundSource.BLOCKS, 0.6f, 1.0f));
     }
-}
 
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, net.minecraft.core.Direction direction) {
+        if (level.getBlockEntity(pos) instanceof ArcaniteXpJarBlockEntity be) {
+            return Math.round(15.0F * be.getStoredXp() / ArcaniteXpJarBlockEntity.MAX_XP);
+        }
+        return 0;
+    }
+}

@@ -27,7 +27,7 @@ public final class AncientPedestalMapAssignments extends SavedData {
     private AncientPedestalMapAssignments() {}
 
     public static AncientPedestalMapAssignments get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(tag -> NbtCompat.loadCodec(tag, CODEC, AncientPedestalMapAssignments::new), AncientPedestalMapAssignments::new, "ancient_pedestal_map_assignments");
+        return level.getDataStorage().computeIfAbsent(tag -> NbtCompat.loadCodec(tag, CODEC, AncientPedestalMapAssignments::new), AncientPedestalMapAssignments::new, com.neutrinodust.useful_ores.ModSavedData.id(com.neutrinodust.useful_ores.ModSavedData.ANCIENT_PEDESTAL_MAP_ASSIGNMENTS));
     }
 
     public boolean claim(long targetKey) {

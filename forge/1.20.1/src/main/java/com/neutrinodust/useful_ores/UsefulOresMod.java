@@ -90,6 +90,7 @@ public class UsefulOresMod {
       ModFarseekerRecipes.init(eventBus);
       MinecraftForge.EVENT_BUS.register(new FarseekerLootEvents());
       com.neutrinodust.useful_ores.pedestal.AncientPedestalMapLootFunction.init(eventBus);
+      MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerAboutToStartEvent e) -> LegacySavedDataMigration.migrateServer(e.getServer()));
       MinecraftForge.EVENT_BUS.register(new AncientPedestalMapLootEvents());
       MinecraftForge.EVENT_BUS.register(new OreDropLootEvents());
 

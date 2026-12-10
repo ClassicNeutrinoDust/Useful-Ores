@@ -1,8 +1,8 @@
 package com.neutrinodust.useful_ores.bioluminescence;
 
+import com.neutrinodust.useful_ores.ModSavedData;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
@@ -27,7 +27,7 @@ public class BioluminescentBlockData extends SavedData {
     );
 
     public static final SavedDataType<BioluminescentBlockData> TYPE = new SavedDataType<>(
-        Identifier.fromNamespaceAndPath("useful_ores", "bioluminescent_blocks"),
+        ModSavedData.id(ModSavedData.BIOLUMINESCENT_BLOCKS),
         BioluminescentBlockData::new,
         CODEC
     );

@@ -1,7 +1,9 @@
 package com.neutrinodust.useful_ores.pedestal;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -9,7 +11,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MapItem;
+import net.minecraft.world.item.component.ItemLore;
+import java.util.List;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
@@ -166,12 +171,22 @@ public final class AncientPedestalMapLogic {
     }
 
     private static ItemStack makeFilledMap(ServerLevel level, BlockPos target) {
-                                                                                      
+
         ItemStack map = MapItem.create(level, target.getX(), target.getZ(), (byte) 1, true, true);
         MapItem.renderBiomePreviewMap(level, map);
         MapItemSavedData.addTargetDecoration(map, target, "+", MapDecorationTypes.RED_X);
-        map.set(net.minecraft.core.component.DataComponents.ITEM_NAME,
+        map.set(DataComponents.ITEM_NAME,
                 Component.translatable("filled_map.ancient_pedestal"));
+        return map;
+    }
+
+    public static ItemStack createUnresolvedCreativeMap() {
+        ItemStack map = new ItemStack(Items.MAP);
+        map.set(ModPedestalComponents.UNRESOLVED_PEDESTAL_MAP, true);
+        map.set(DataComponents.ITEM_NAME,
+                Component.translatable("filled_map.ancient_pedestal"));
+        map.set(DataComponents.LORE, new ItemLore(List.of(
+                Component.translatable("tooltip.useful_ores.ancient_pedestal_map.use_overworld").withStyle(ChatFormatting.GRAY))));
         return map;
     }
 

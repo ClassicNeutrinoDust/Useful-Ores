@@ -150,4 +150,14 @@ public class FulguriteElectricTrapBlock extends BaseEntityBlock {
         if (itemResult != com.neutrinodust.useful_ores.util.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return itemResult.result();
         return net.minecraft.world.InteractionResult.PASS;
     }
+
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return state.getValue(ACTIVE) ? 15 : 0;
+    }
 }

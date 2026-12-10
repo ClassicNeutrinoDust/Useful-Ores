@@ -41,6 +41,9 @@ public class ClientBlockEntityRenderers {
                 helper.register(ModEntities.METEOR_BOMB.getId(), (EntityRendererProvider) ThrownItemRenderer::new);
                 helper.register(ModEntities.SOLARITE_BATTERY_MINECART.getId(), (EntityRendererProvider) SolariteMinecartRenderer::new);
                 helper.register(ModEntities.NYXIUMNITE_CUBE_PROJECTILE.getId(), (EntityRendererProvider) NyxiumniteCubeProjectileRenderer::new);
+                helper.register(ModEntities.SCHEELITE_ARROW.getId(), (EntityRendererProvider) ctx -> new CustomArrowRenderer<>(ctx, net.minecraft.resources.Identifier.fromNamespaceAndPath("useful_ores", "textures/entity/projectiles/scheelite_arrow.png")));
+                helper.register(ModEntities.ARCANITE_ARROW.getId(), (EntityRendererProvider) ctx -> new CustomArrowRenderer<>(ctx, net.minecraft.resources.Identifier.fromNamespaceAndPath("useful_ores", "textures/entity/projectiles/arcanite_arrow.png")));
+                helper.register(ModEntities.NYXIUM_ARROW.getId(), (EntityRendererProvider) ctx -> new CustomArrowRenderer<>(ctx, net.minecraft.resources.Identifier.fromNamespaceAndPath("useful_ores", "textures/entity/projectiles/nyxium_arrow.png")));
             });
         } else if (event.getRegistryKey().equals(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE.key())) {
             event.register(

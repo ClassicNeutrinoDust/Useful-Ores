@@ -20,6 +20,12 @@ public abstract class MixinMinecartSoundInstanceSolarite {
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void usefulOres$speedBasedSound(CallbackInfo ci) {
+        if (com.neutrinodust.useful_ores.block.rail.SolariteRailBlock.isStopper(
+                minecart.level().getBlockState(minecart.getCurrentBlockPosOrRailBelow()))) {
+            usefulOres$soundState().usefulOres$setVolume(0.0F);
+            usefulOres$soundState().usefulOres$setPitch(0.0F);
+            return;
+        }
         if (!(minecart instanceof SolariteBatteryMinecartEntity)) return;
 
         float speed = (float) minecart.getDeltaMovement().horizontalDistance();

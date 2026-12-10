@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "overlay=none": {
       "model": "useful_ores:block/deepslate_zephyrite_ore"
+    },
+    "overlay=sulfur": {
+      "model": "useful_ores:block/deepslate_zephyrite_ore_sulfur"
     }
   }
 }

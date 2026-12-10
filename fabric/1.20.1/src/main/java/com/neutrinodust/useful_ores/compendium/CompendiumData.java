@@ -16,6 +16,7 @@ public class CompendiumData {
       public List<GridEntry> gridEntries;
       public Recipe recipe;
       public List<Recipe> recipes = List.of();
+      public List<ChartEntry> charts = List.of();
       public boolean showItemNames = true;
 
       private Page(String title, List<String> paragraphs, String textFile, List<String> itemIds) {
@@ -62,11 +63,18 @@ public class CompendiumData {
          return this;
       }
 
+      public Page withCharts(List<ChartEntry> charts) {
+         this.charts = List.copyOf(charts);
+         return this;
+      }
+
       public Page hideItemNames() {
          this.showItemNames = false;
          return this;
       }
    }
+
+   public record ChartEntry(String label, String imageId, int width, int height) {}
 
    public static class GridEntry {
       public final String itemId;
@@ -178,6 +186,14 @@ public class CompendiumData {
    }
 
    private static final Chapter ORES_AND_MATERIALS = category("Ores & Materials", "useful_ores:chromite_ingot", List.of(
+      Page.withItems("Ore Generation",
+            List.of("useful_ores:arcanite_ore", "useful_ores:painite_ore", "useful_ores:enderium_ore"))
+         .withCharts(List.of(
+            new ChartEntry("Overworld", "useful_ores:textures/gui/compendium/ore_gen_overworld.png", 1600, 960),
+            new ChartEntry("The Nether", "useful_ores:textures/gui/compendium/ore_gen_nether.png", 1600, 960),
+            new ChartEntry("The End", "useful_ores:textures/gui/compendium/ore_gen_end.png", 1600, 960)
+         ))
+         .hideItemNames(),
 
       Page.fromFile(
             "Chromite",
@@ -767,11 +783,18 @@ public class CompendiumData {
          }, "useful_ores:meteor_bomb", 4)),
 
       Page.fromFile("Phosgene Potion Powders", "phosgene_potion_powders", List.of("useful_ores:phosgene_raw_powder", "useful_ores:phosgene_potion_powder").toArray(new String[0]))
-         .withRecipe(Recipe.crafting(new String[]{
-            "useful_ores:raw_phosgene", "minecraft:redstone", "useful_ores:raw_phosgene",
-            "minecraft:redstone", "minecraft:slime_block", "minecraft:blaze_rod",
-            "useful_ores:raw_phosgene", "minecraft:redstone", "useful_ores:raw_phosgene"
-         }, "useful_ores:phosgene_raw_powder", 16)),
+         .withRecipes(List.of(
+            Recipe.crafting(new String[]{
+               "useful_ores:raw_phosgene", "minecraft:redstone", "useful_ores:raw_phosgene",
+               "minecraft:redstone", "minecraft:slime_block", "minecraft:blaze_rod",
+               "useful_ores:raw_phosgene", "minecraft:redstone", "useful_ores:raw_phosgene"
+            }, "useful_ores:phosgene_raw_powder", 16),
+            Recipe.crafting(new String[]{
+               "useful_ores:phosgene_raw_powder", "useful_ores:phosgene_raw_powder", "useful_ores:phosgene_raw_powder",
+               "useful_ores:phosgene_raw_powder", "minecraft:potion", "useful_ores:phosgene_raw_powder",
+               "useful_ores:phosgene_raw_powder", "useful_ores:phosgene_raw_powder", "useful_ores:phosgene_raw_powder"
+            }, "useful_ores:phosgene_potion_powder", 2)
+         )),
       Page.fromFile("Lonsdaleite Layer Glue", "lonsdaleite_layer_glue", List.of("useful_ores:lonsdaleite_layer_glue").toArray(new String[0]))
          .withRecipe(Recipe.crafting(new String[]{
             "minecraft:slime_ball", "minecraft:slime_ball", "minecraft:slime_ball",
@@ -998,5 +1021,28 @@ public class CompendiumData {
 
       CHAPTERS.addAll(List.of(ORES_AND_MATERIALS, TOOLS_AND_COMBAT, REDSTONE, UTILITY, MISC));
    }
-}
 
+   public static int[] findEntryForId(String rawId) {
+      if (rawId == null || rawId.isEmpty()) return null;
+      String target = rawId.toLowerCase(java.util.Locale.ROOT);
+      String pathOnly = target.contains(":") ? target.substring(target.indexOf(':') + 1) : target;
+      int[] fallback = null;
+      for (int c = 0; c < CHAPTERS.size(); c++) {
+         Chapter ch = CHAPTERS.get(c);
+         for (int p = 1; p < ch.pages.size(); p++) {
+            Page page = ch.pages.get(p);
+            for (String itemId : page.itemIds) {
+               String norm = itemId.toLowerCase(java.util.Locale.ROOT);
+               String normPath = norm.contains(":") ? norm.substring(norm.indexOf(':') + 1) : norm;
+               if (norm.equals(target) || normPath.equals(pathOnly)) {
+                  return new int[]{c, p};
+               }
+               if (fallback == null && (pathOnly.contains(normPath) || normPath.contains(pathOnly))) {
+                  fallback = new int[]{c, p};
+               }
+            }
+         }
+      }
+      return fallback;
+   }
+}

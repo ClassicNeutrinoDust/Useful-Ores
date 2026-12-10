@@ -30,7 +30,7 @@ public class BlastproofBlockData extends SavedData {
 
    public static BlastproofBlockData get(ServerLevel level) {
       DimensionDataStorage storage = level.getDataStorage();
-      return storage.computeIfAbsent(tag -> NbtCompat.loadCodec(tag, CODEC, BlastproofBlockData::new), BlastproofBlockData::new, "blastproof_blocks");
+      return storage.computeIfAbsent(tag -> NbtCompat.loadCodec(tag, CODEC, BlastproofBlockData::new), BlastproofBlockData::new, com.neutrinodust.useful_ores.ModSavedData.id(com.neutrinodust.useful_ores.ModSavedData.BLASTPROOF_BLOCKS));
    }
 
    public void markBlastproof(BlockPos pos) {

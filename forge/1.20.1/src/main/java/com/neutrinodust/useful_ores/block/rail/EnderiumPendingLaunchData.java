@@ -78,7 +78,7 @@ public class EnderiumPendingLaunchData extends SavedData {
     public static EnderiumPendingLaunchData get(ServerLevel anyLevel) {
         ServerLevel overworld = anyLevel.getServer().overworld();
         DimensionDataStorage storage = overworld.getDataStorage();
-        return storage.computeIfAbsent(tag -> NbtCompat.loadCodec(tag, CODEC, EnderiumPendingLaunchData::new), EnderiumPendingLaunchData::new, "enderium_pending_launch");
+        return storage.computeIfAbsent(tag -> NbtCompat.loadCodec(tag, CODEC, EnderiumPendingLaunchData::new), EnderiumPendingLaunchData::new, com.neutrinodust.useful_ores.ModSavedData.id(com.neutrinodust.useful_ores.ModSavedData.ENDERIUM_PENDING_LAUNCH));
     }
 
     @Override

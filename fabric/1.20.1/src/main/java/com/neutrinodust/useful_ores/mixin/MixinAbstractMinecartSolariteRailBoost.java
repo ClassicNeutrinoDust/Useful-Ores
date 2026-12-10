@@ -18,22 +18,42 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(AbstractMinecart.class)
 public abstract class MixinAbstractMinecartSolariteRailBoost {
-    private static final double SOLARITE_MAX_SPEED = 1.6D; 
-    private static final double SOLARITE_ACCELERATION = 0.10D; 
+    private static final double SOLARITE_MAX_SPEED = 1.6D;
+    private static final double SOLARITE_ACCELERATION = 0.10D;
     private static final double EPS = 1.0E-7D;
 
     private static final double SLOPE_SAFE_SPEED = 0.6D;
     private static final int SLOPE_LOOKAHEAD = 4;
 
-    @Inject(method = "moveAlongTrack", at = @At("HEAD"))
+    private boolean usefulOres$rampLimited;
+
+    @Inject(method = "moveAlongTrack", at = @At("HEAD"), cancellable = true)
     private void usefulOres$limitSpeedBeforeClimb(BlockPos pos, BlockState state, CallbackInfo ci) {
         AbstractMinecart cart = (AbstractMinecart) (Object) this;
         if (cart instanceof SolariteBatteryMinecartEntity) return;
         if (!(cart.level() instanceof net.minecraft.server.level.ServerLevel)) return;
 
-        usefulOres$rampLimited = false;
+        if (SolariteRailBlock.isStopper(state)) {
+            com.neutrinodust.useful_ores.solar.SolariteRailPowerTracker.rememberDirection(cart, cart.getDeltaMovement());
+            SolariteRailBlock.snapCartToStopperCenter(cart, pos, state);
+            ci.cancel();
+            return;
+        }
+
         Vec3 velocity = cart.getDeltaMovement();
         double speed = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
+        if (speed > 0.01D) {
+            BlockPos stopperAhead = usefulOres$findStopperAlongPath(cart, velocity, speed);
+            if (stopperAhead != null) {
+                BlockState stopState = cart.level().getBlockState(stopperAhead);
+                com.neutrinodust.useful_ores.solar.SolariteRailPowerTracker.rememberDirection(cart, velocity);
+                SolariteRailBlock.snapCartToStopperCenter(cart, stopperAhead, stopState);
+                ci.cancel();
+                return;
+            }
+        }
+
+        usefulOres$rampLimited = false;
         if (speed <= SLOPE_SAFE_SPEED) {
             usefulOres$rampLimited = usefulOres$rampAhead(cart.level(), pos, state, velocity);
             return;
@@ -45,7 +65,28 @@ public abstract class MixinAbstractMinecartSolariteRailBoost {
         usefulOres$rampLimited = true;
     }
 
-    private boolean usefulOres$rampLimited;
+    private static BlockPos usefulOres$findStopperAlongPath(AbstractMinecart cart, Vec3 velocity, double speed) {
+        Level level = cart.level();
+        double maxDist = Math.min(speed, SOLARITE_MAX_SPEED);
+        double ux = velocity.x / speed;
+        double uz = velocity.z / speed;
+        double cx = cart.getX();
+        double cy = cart.getY();
+        double cz = cart.getZ();
+        for (double d = 0.25D; d <= maxDist + 0.1D; d += 0.25D) {
+            double step = Math.min(d, maxDist);
+            double sx = cx + ux * step;
+            double sz = cz + uz * step;
+            BlockPos base = BlockPos.containing(sx, cy, sz);
+            for (BlockPos candidate : new BlockPos[] { base, base.below(), base.above() }) {
+                BlockState s = level.getBlockState(candidate);
+                if (SolariteRailBlock.isStopper(s)) {
+                    return candidate;
+                }
+            }
+        }
+        return null;
+    }
 
     private static boolean usefulOres$rampAhead(Level level, BlockPos start, BlockState startState, Vec3 velocity) {
         Direction dir = Math.abs(velocity.x) >= Math.abs(velocity.z)
@@ -99,6 +140,11 @@ public abstract class MixinAbstractMinecartSolariteRailBoost {
         if (cart instanceof SolariteBatteryMinecartEntity) return;
         if (!(cart.level() instanceof net.minecraft.server.level.ServerLevel)) return;
         if (!(state.getBlock() instanceof SolariteRailBlock)) return;
+        if (SolariteRailBlock.isStopper(state)) {
+            com.neutrinodust.useful_ores.solar.SolariteRailPowerTracker.rememberDirection(cart, cart.getDeltaMovement());
+            SolariteRailBlock.snapCartToStopperCenter(cart, pos, state);
+            return;
+        }
 
         if (!SolariteRailBlock.shouldBeActive(cart.level(), pos)) return;
         if (usefulOres$rampLimited) {
@@ -115,13 +161,41 @@ public abstract class MixinAbstractMinecartSolariteRailBoost {
         Vec3 horizontal = new Vec3(velocity.x, 0.0D, velocity.z);
         double speed = horizontal.length();
 
-        if (speed <= EPS) return;
+        if (speed <= 0.01D) {
+            Vec3 rebound = usefulOres$deadEndReboundDirection(cart.level(), pos, state);
+            if (rebound.lengthSqr() > EPS) {
+                cart.setDeltaMovement(rebound.x * 0.06D, velocity.y, rebound.z * 0.06D);
+            }
+            return;
+        }
 
         double boostedSpeed = Math.min(SOLARITE_MAX_SPEED, speed + SOLARITE_ACCELERATION);
         if (boostedSpeed <= speed + EPS) return;
 
         double scale = boostedSpeed / speed;
         cart.setDeltaMovement(velocity.x * scale, velocity.y, velocity.z * scale);
+    }
+
+    private static Vec3 usefulOres$deadEndReboundDirection(Level level, BlockPos pos, BlockState state) {
+        if (!state.hasProperty(SolariteRailBlock.SHAPE)) return Vec3.ZERO;
+        RailShape shape = state.getValue(SolariteRailBlock.SHAPE);
+        if (shape == RailShape.EAST_WEST) {
+            boolean west = usefulOres$isSolidDeadEnd(level, pos.west());
+            boolean east = usefulOres$isSolidDeadEnd(level, pos.east());
+            if (west && !east) return new Vec3(1.0D, 0.0D, 0.0D);
+            if (east && !west) return new Vec3(-1.0D, 0.0D, 0.0D);
+        } else if (shape == RailShape.NORTH_SOUTH) {
+            boolean north = usefulOres$isSolidDeadEnd(level, pos.north());
+            boolean south = usefulOres$isSolidDeadEnd(level, pos.south());
+            if (north && !south) return new Vec3(0.0D, 0.0D, 1.0D);
+            if (south && !north) return new Vec3(0.0D, 0.0D, -1.0D);
+        }
+        return Vec3.ZERO;
+    }
+
+    private static boolean usefulOres$isSolidDeadEnd(Level level, BlockPos pos) {
+        BlockState s = level.getBlockState(pos);
+        return !BaseRailBlock.isRail(s) && !s.getCollisionShape(level, pos).isEmpty();
     }
 
     private static boolean usefulOres$isActiveSolariteRail(AbstractMinecart cart) {
@@ -142,5 +216,4 @@ public abstract class MixinAbstractMinecartSolariteRailBoost {
         }
         return BlockPos.containing(cart.getX(), cart.getY(), cart.getZ());
     }
-
 }

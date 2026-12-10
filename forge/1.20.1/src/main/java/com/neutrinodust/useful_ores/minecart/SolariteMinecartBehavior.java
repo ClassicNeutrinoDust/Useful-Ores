@@ -320,6 +320,13 @@ public final class SolariteMinecartBehavior {
                 cart.setOnRails(onRail);
                 adjustToRails(pos, state, false);
             }
+            if (onRail && com.neutrinodust.useful_ores.block.rail.SolariteRailBlock.isStopper(state)) {
+                com.neutrinodust.useful_ores.solar.SolariteRailPowerTracker.rememberDirection(cart, startMovement);
+                com.neutrinodust.useful_ores.block.rail.SolariteRailBlock.snapCartToStopperCenter(cart, pos, state);
+                lerpSteps.add(new MinecartStep(cart.position(), Vec3.ZERO, cart.getYRot(), 0.0F, 1.0F));
+                it.movementLeft = 0.0D;
+                break;
+            }
             if (onRail) {
                 cart.resetFallDistance();
                 cart.setOldPosAndRot();

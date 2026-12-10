@@ -42,6 +42,13 @@ public final class ModNetworking {
             }));
 
       registrar.playToClient(
+            SyncSelectedRelayPacket.TYPE,
+            SyncSelectedRelayPacket.STREAM_CODEC,
+            (pkt, ctx) -> ctx.enqueueWork(() ->
+               com.neutrinodust.useful_ores.block.ClientSelectedRelay.update(
+                  pkt.hasSelection(), pkt.dimension(), pkt.posLong())));
+
+      registrar.playToClient(
             com.neutrinodust.useful_ores.network.SyncGlowingBlocksPacket.TYPE,
             com.neutrinodust.useful_ores.network.SyncGlowingBlocksPacket.STREAM_CODEC,
             (pkt, ctx) -> ctx.enqueueWork(() -> {

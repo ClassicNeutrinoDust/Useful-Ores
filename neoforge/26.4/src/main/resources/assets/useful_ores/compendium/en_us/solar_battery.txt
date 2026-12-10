@@ -1,3 +1,11 @@
-A rechargeable battery for the [Solarite Furnace](Utility/Solarite Furnace) and other compatible Solarite machines. It keeps its charge between uses.
+A rechargeable battery for the [Solarite Furnace](Utility/Solarite Furnace), [Solarite Rail](Utility/Solarite Rail) networks and other Solarite machines. It keeps its stored charge when broken and picked up.
 
-Charge it with the mod’s solar charging system, then place it in a compatible machine. It is also used to craft the [Solarite Battery Minecart](Utility/Solarite Battery Minecart).
+Charging: place it in the world under open sky during clear daytime to charge from sunlight (sun-pull particles appear while charging).
+
+Direct machine power: placing a charged Solar Battery directly beside any block of a [Solarite Furnace](Utility/Solarite Furnace) automatically feeds energy into it.
+
+Powering Solarite Rails: connect a charged Solar Battery to a [Solarite Rail](Utility/Solarite Rail) using up to 8 blocks of Redstone Dust. The dust lights up and energizes up to 8 connected Solarite Rails, keeping them active at night, underground or in other dimensions. Applying an external redstone signal directly to the battery pauses its rail output.
+
+Charging stations: when a battery-powered Solarite Rail also receives an external redstone signal, it becomes a Charging Stopper that holds and recharges any [Solarite Battery Minecart](Utility/Solarite Battery Minecart) parked on it.
+
+It is also used to craft the [Solarite Battery Minecart](Utility/Solarite Battery Minecart).

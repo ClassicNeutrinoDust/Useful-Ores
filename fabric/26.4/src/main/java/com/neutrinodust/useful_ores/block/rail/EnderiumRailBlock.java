@@ -151,7 +151,7 @@ public class EnderiumRailBlock extends BaseRailBlock implements EntityBlock, Sim
 
         Direction launchDirection = exitDirection;
 
-        if (EnderiumRailLaunchEnforcer.queueTeleport(serverLevel, cart.getUUID(), destination, launchDirection, exitSpeed, velocity.y)) {
+        if (EnderiumRailLaunchEnforcer.queueTeleport(serverLevel, cart.getUUID(), pos, destination, launchDirection, exitSpeed, 0.0)) {
             cart.setDeltaMovement(Vec3.ZERO);
         }
     }

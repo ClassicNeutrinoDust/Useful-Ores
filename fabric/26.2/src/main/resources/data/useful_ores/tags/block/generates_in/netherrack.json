@@ -1,6 +1,13 @@
 {
   "values": [
     "#minecraft:base_stone_nether",
-    { "id": "#c:netherrack", "required": false }
+    {
+      "id": "#c:netherrack",
+      "required": false
+    },
+    {
+      "id": "#forge:netherrack",
+      "required": false
+    }
   ]
 }

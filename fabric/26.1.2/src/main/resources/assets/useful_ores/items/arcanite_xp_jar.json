@@ -5,7 +5,21 @@
     "cases": [
       {
         "when": "ground",
-        "model": { "type": "minecraft:model", "model": "useful_ores:item/arcanite_xp_jar_ground" }
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "fallback": { "type": "minecraft:model", "model": "useful_ores:item/arcanite_xp_jar_ground_0" },
+          "entries": [
+            { "threshold": 1, "model": { "type": "minecraft:model", "model": "useful_ores:item/arcanite_xp_jar_ground_1" } },
+            { "threshold": 2, "model": { "type": "minecraft:model", "model": "useful_ores:item/arcanite_xp_jar_ground_2" } },
+            { "threshold": 3, "model": { "type": "minecraft:model", "model": "useful_ores:item/arcanite_xp_jar_ground_3" } },
+            { "threshold": 4, "model": { "type": "minecraft:model", "model": "useful_ores:item/arcanite_xp_jar_ground_4" } },
+            { "threshold": 5, "model": { "type": "minecraft:model", "model": "useful_ores:item/arcanite_xp_jar_ground_5" } },
+            { "threshold": 6, "model": { "type": "minecraft:model", "model": "useful_ores:item/arcanite_xp_jar_ground_6" } },
+            { "threshold": 7, "model": { "type": "minecraft:model", "model": "useful_ores:item/arcanite_xp_jar_ground_7" } }
+          ]
+        }
       }
     ],
     "fallback": {

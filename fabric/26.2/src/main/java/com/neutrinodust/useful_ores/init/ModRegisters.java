@@ -21,6 +21,7 @@ import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
+import com.neutrinodust.useful_ores.block.CaveOreBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -167,11 +168,25 @@ public class ModRegisters {
       );
    }
 
+   public static List<RegisteredBlock<Block>> registerOverworldAllBlocks(
+      String name, float[] strengthattr, SoundType soundblock,
+      BlockBehaviour.Properties blockProp, Properties itemProp
+   ) {
+      return List.of(
+         registerBlock(name + "_block",     Block::new,
+            blockProp.requiresCorrectToolForDrops().strength(4.0F, 6.0F).sound(SoundType.METAL), itemProp),
+         registerBlock(name + "_ore",       CaveOreBlock::new,
+            blockProp.requiresCorrectToolForDrops().strength(strengthattr[0], strengthattr[1]).sound(soundblock), itemProp),
+         registerBlock("raw_" + name + "_block", Block::new,
+            blockProp.requiresCorrectToolForDrops().strength(4.0F, 6.0F).sound(SoundType.STONE), itemProp)
+      );
+   }
+
    public static RegisteredBlock<Block> registerDeepslateOre(
       String name, float[] strengthattr,
       BlockBehaviour.Properties blockProp, Properties itemProp
    ) {
-      return registerBlock("deepslate_" + name + "_ore", Block::new,
+      return registerBlock("deepslate_" + name + "_ore", CaveOreBlock::new,
          blockProp.requiresCorrectToolForDrops()
             .strength(strengthattr[0] + 1.5F, strengthattr[1])
             .sound(SoundType.DEEPSLATE),

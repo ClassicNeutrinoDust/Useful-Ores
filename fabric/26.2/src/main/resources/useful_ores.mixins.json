@@ -33,7 +33,6 @@
     "MixinHopperLockedChest"
   ],
   "client": [
-    "MixinMinecraft",
     "MixinPistonHeadRenderer",
     "MixinMinecartSoundInstanceSolarite",
     "MixinRidingMinecartSoundInstanceSolarite",

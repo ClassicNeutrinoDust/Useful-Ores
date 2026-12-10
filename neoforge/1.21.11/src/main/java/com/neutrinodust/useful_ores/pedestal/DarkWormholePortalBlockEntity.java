@@ -217,6 +217,14 @@ public class DarkWormholePortalBlockEntity extends BlockEntity implements softwa
     }
 
     @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (this.level instanceof ServerLevel serverLevel) {
+            releaseDestinationChunk(serverLevel);
+        }
+    }
+
+    @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }

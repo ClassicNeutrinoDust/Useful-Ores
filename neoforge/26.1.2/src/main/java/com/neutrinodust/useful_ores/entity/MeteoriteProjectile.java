@@ -153,7 +153,7 @@ public class MeteoriteProjectile extends Projectile {
 
                pos.setWithOffset(center, dx, dy, dz);
                BlockState state = level.getBlockState(pos);
-               if (state.isAir()) continue;
+               if (state.isAir() || state.hasBlockEntity()) continue;
 
                double edgeFactor = dist / CRATER_RADIUS;
                if (edgeFactor > 0.7 && random.nextDouble() < (edgeFactor - 0.7) * 3.0) continue;
@@ -180,17 +180,38 @@ public class MeteoriteProjectile extends Projectile {
    private static boolean isWoodLike(BlockState state) {
       return state.is(BlockTags.LOGS) || state.is(BlockTags.PLANKS) || state.is(BlockTags.LEAVES)
          || state.is(BlockTags.WOODEN_FENCES) || state.is(BlockTags.WOODEN_DOORS)
-         || state.is(BlockTags.WOODEN_SLABS) || state.is(BlockTags.WOODEN_STAIRS);
+         || state.is(BlockTags.WOODEN_SLABS) || state.is(BlockTags.WOODEN_STAIRS)
+         || state.is(BlockTags.WOODEN_TRAPDOORS) || state.is(BlockTags.FENCE_GATES);
    }
 
    private static boolean isSoftGround(BlockState state) {
       return state.is(BlockTags.DIRT) || state.is(BlockTags.SAND)
-         || state.is(Blocks.GRAVEL) || state.is(Blocks.CLAY) || state.is(Blocks.MUD);
+         || state.is(Blocks.GRAVEL) || state.is(Blocks.CLAY) || state.is(Blocks.MUD)
+         || state.is(Blocks.DIRT_PATH) || state.is(Blocks.FARMLAND)
+         || state.is(Blocks.SOUL_SAND) || state.is(Blocks.SOUL_SOIL);
    }
 
    private static boolean isStoneLike(BlockState state) {
-      return state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.STONE_ORE_REPLACEABLES)
-         || state.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES) || state.is(BlockTags.MINEABLE_WITH_PICKAXE);
+      return state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.BASE_STONE_NETHER)
+         || state.is(BlockTags.STONE_ORE_REPLACEABLES) || state.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES)
+         || state.is(BlockTags.TERRACOTTA)
+         || state.is(Blocks.COBBLESTONE) || state.is(Blocks.MOSSY_COBBLESTONE)
+         || state.is(Blocks.COBBLED_DEEPSLATE) || state.is(Blocks.SMOOTH_STONE)
+         || state.is(Blocks.STONE_BRICKS) || state.is(Blocks.MOSSY_STONE_BRICKS)
+         || state.is(Blocks.CRACKED_STONE_BRICKS) || state.is(Blocks.CHISELED_STONE_BRICKS)
+         || state.is(Blocks.SANDSTONE) || state.is(Blocks.RED_SANDSTONE)
+         || state.is(Blocks.SMOOTH_SANDSTONE) || state.is(Blocks.SMOOTH_RED_SANDSTONE)
+         || state.is(Blocks.CUT_SANDSTONE) || state.is(Blocks.CUT_RED_SANDSTONE)
+         || state.is(Blocks.CHISELED_SANDSTONE) || state.is(Blocks.CHISELED_RED_SANDSTONE)
+         || state.is(Blocks.CALCITE) || state.is(Blocks.DRIPSTONE_BLOCK)
+         || state.is(Blocks.END_STONE) || state.is(Blocks.END_STONE_BRICKS)
+         || state.is(Blocks.POLISHED_GRANITE) || state.is(Blocks.POLISHED_DIORITE)
+         || state.is(Blocks.POLISHED_ANDESITE) || state.is(Blocks.POLISHED_DEEPSLATE)
+         || state.is(Blocks.DEEPSLATE_BRICKS) || state.is(Blocks.DEEPSLATE_TILES)
+         || state.is(Blocks.POLISHED_TUFF) || state.is(Blocks.TUFF_BRICKS)
+         || state.is(Blocks.BLACKSTONE) || state.is(Blocks.POLISHED_BLACKSTONE)
+         || state.is(Blocks.POLISHED_BLACKSTONE_BRICKS)
+         || state.is(Blocks.SMOOTH_BASALT) || state.is(Blocks.POLISHED_BASALT);
    }
 
    @Override

@@ -7,7 +7,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.AxeItem;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -17,7 +17,7 @@ public class BioluminescentAxeEvents {
     public InteractionResult onUseBlock(Player player, Level level, InteractionHand hand, BlockHitResult hitResult) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         ItemStack stack = player.getItemInHand(hand);
-        if (!(stack.getItem() instanceof AxeItem)) return InteractionResult.PASS;
+        if (!stack.is(ItemTags.AXES)) return InteractionResult.PASS;
 
         if (level.isClientSide() || !(level instanceof ServerLevel serverLevel)) return InteractionResult.PASS;
 

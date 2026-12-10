@@ -47,6 +47,7 @@ import com.neutrinodust.useful_ores.xpjar.ModXpJarComponents;
 import com.neutrinodust.useful_ores.worldgen.ModBiomeModifiers;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -59,6 +60,7 @@ public class UsefulOresMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ServerLevelEvents.LOAD.register(LegacySavedDataMigration::onLevelLoad);
         ModConfig.register();
         com.neutrinodust.useful_ores.config.ModConditions.init();
         com.neutrinodust.useful_ores.block.WirelessRedstoneRelayLifecycleEvents.register();
@@ -70,6 +72,7 @@ public class UsefulOresMod implements ModInitializer {
         ModEntities.init();
         ModStructureTypes.init();
         ModStructurePieceTypes.init();
+        com.neutrinodust.useful_ores.worldgen.ModFeatures.init();
         ModTab.init();
 
         ModBiomeModifiers.init();

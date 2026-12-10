@@ -186,7 +186,7 @@ public final class AncientPedestalMapLogic {
         map.set(DataComponents.ITEM_NAME,
                 Component.translatable("filled_map.ancient_pedestal"));
         map.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.literal("Right-click in Overworld to locate chamber").withStyle(ChatFormatting.GRAY))));
+                Component.translatable("tooltip.useful_ores.ancient_pedestal_map.use_overworld").withStyle(ChatFormatting.GRAY))));
         return map;
     }
 

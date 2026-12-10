@@ -1,8 +1,8 @@
 package com.neutrinodust.useful_ores.blastproof;
 
+import com.neutrinodust.useful_ores.ModSavedData;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
@@ -10,7 +10,6 @@ import net.minecraft.world.level.storage.SavedDataStorage;
 
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 public class BlastproofBlockData extends SavedData {
@@ -27,7 +26,7 @@ public class BlastproofBlockData extends SavedData {
    );
 
    public static final SavedDataType<BlastproofBlockData> TYPE = new SavedDataType<>(
-      Identifier.fromNamespaceAndPath("useful_ores", "blastproof_blocks"),
+      ModSavedData.id(ModSavedData.BLASTPROOF_BLOCKS),
       BlastproofBlockData::new,
       CODEC
    );

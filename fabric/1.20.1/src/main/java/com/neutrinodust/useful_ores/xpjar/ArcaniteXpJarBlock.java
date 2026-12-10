@@ -227,8 +227,8 @@ public class ArcaniteXpJarBlock extends BaseEntityBlock {
     }
 
     public static int stageForXp(int xp) {
-        int stage = Math.round(7.0F * xp / ArcaniteXpJarBlockEntity.MAX_XP);
-        return net.minecraft.util.Mth.clamp(stage, 0, 7);
+        if (xp <= 0) return 0;
+        return net.minecraft.util.Mth.clamp(Math.max(1, Math.round(7.0F * xp / ArcaniteXpJarBlockEntity.MAX_XP)), 1, 7);
     }
 
     private static void updateFillStage(Level level, BlockPos pos, BlockState state, int newXp) {
@@ -257,5 +257,18 @@ public class ArcaniteXpJarBlock extends BaseEntityBlock {
         com.neutrinodust.useful_ores.util.ItemInteractionResult itemResult = useItemOn(player.getItemInHand(hand), state, level, pos, player, hand, hit);
         if (itemResult != com.neutrinodust.useful_ores.util.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return itemResult.result();
         return useWithoutItem(state, level, pos, player, hit);
+    }
+
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof ArcaniteXpJarBlockEntity be) {
+            return Math.round(15.0F * be.getStoredXp() / ArcaniteXpJarBlockEntity.MAX_XP);
+        }
+        return 0;
     }
 }

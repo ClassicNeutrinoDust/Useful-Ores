@@ -783,11 +783,18 @@ public class CompendiumData {
          }, "useful_ores:meteor_bomb", 4)),
 
       Page.fromFile("Phosgene Potion Powders", "phosgene_potion_powders", List.of("useful_ores:phosgene_raw_powder", "useful_ores:phosgene_potion_powder").toArray(new String[0]))
-         .withRecipe(Recipe.crafting(new String[]{
-            "useful_ores:raw_phosgene", "minecraft:redstone", "useful_ores:raw_phosgene",
-            "minecraft:redstone", "minecraft:slime_block", "minecraft:blaze_rod",
-            "useful_ores:raw_phosgene", "minecraft:redstone", "useful_ores:raw_phosgene"
-         }, "useful_ores:phosgene_raw_powder", 16)),
+         .withRecipes(List.of(
+            Recipe.crafting(new String[]{
+               "useful_ores:raw_phosgene", "minecraft:redstone", "useful_ores:raw_phosgene",
+               "minecraft:redstone", "minecraft:slime_block", "minecraft:blaze_rod",
+               "useful_ores:raw_phosgene", "minecraft:redstone", "useful_ores:raw_phosgene"
+            }, "useful_ores:phosgene_raw_powder", 16),
+            Recipe.crafting(new String[]{
+               "useful_ores:phosgene_raw_powder", "useful_ores:phosgene_raw_powder", "useful_ores:phosgene_raw_powder",
+               "useful_ores:phosgene_raw_powder", "minecraft:potion", "useful_ores:phosgene_raw_powder",
+               "useful_ores:phosgene_raw_powder", "useful_ores:phosgene_raw_powder", "useful_ores:phosgene_raw_powder"
+            }, "useful_ores:phosgene_potion_powder", 2)
+         )),
       Page.fromFile("Lonsdaleite Layer Glue", "lonsdaleite_layer_glue", List.of("useful_ores:lonsdaleite_layer_glue").toArray(new String[0]))
          .withRecipe(Recipe.crafting(new String[]{
             "minecraft:slime_ball", "minecraft:slime_ball", "minecraft:slime_ball",
@@ -1014,5 +1021,28 @@ public class CompendiumData {
 
       CHAPTERS.addAll(List.of(ORES_AND_MATERIALS, TOOLS_AND_COMBAT, REDSTONE, UTILITY, MISC));
    }
-}
 
+   public static int[] findEntryForId(String rawId) {
+      if (rawId == null || rawId.isEmpty()) return null;
+      String target = rawId.toLowerCase(java.util.Locale.ROOT);
+      String pathOnly = target.contains(":") ? target.substring(target.indexOf(':') + 1) : target;
+      int[] fallback = null;
+      for (int c = 0; c < CHAPTERS.size(); c++) {
+         Chapter ch = CHAPTERS.get(c);
+         for (int p = 1; p < ch.pages.size(); p++) {
+            Page page = ch.pages.get(p);
+            for (String itemId : page.itemIds) {
+               String norm = itemId.toLowerCase(java.util.Locale.ROOT);
+               String normPath = norm.contains(":") ? norm.substring(norm.indexOf(':') + 1) : norm;
+               if (norm.equals(target) || normPath.equals(pathOnly)) {
+                  return new int[]{c, p};
+               }
+               if (fallback == null && (pathOnly.contains(normPath) || normPath.contains(pathOnly))) {
+                  fallback = new int[]{c, p};
+               }
+            }
+         }
+      }
+      return fallback;
+   }
+}

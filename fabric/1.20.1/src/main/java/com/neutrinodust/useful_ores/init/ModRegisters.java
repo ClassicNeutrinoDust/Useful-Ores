@@ -21,9 +21,6 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
-import java.util.List;
-import java.util.ArrayList;
-import com.neutrinodust.useful_ores.item.SpearItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.SwordItem;

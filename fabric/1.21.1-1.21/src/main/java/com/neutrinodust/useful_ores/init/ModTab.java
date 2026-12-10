@@ -3,6 +3,8 @@ package com.neutrinodust.useful_ores.init;
 import com.neutrinodust.useful_ores.attribution.AttributedEffects;
 import com.neutrinodust.useful_ores.attribution.ModAttributedItems;
 import com.neutrinodust.useful_ores.attribution.ModDataComponents;
+import com.neutrinodust.useful_ores.pedestal.AncientPedestalMapLogic;
+import com.neutrinodust.useful_ores.solar.SolarBatteryItem;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,7 +30,14 @@ public class ModTab {
 
                if (it == ModItems.ELECTRIC_RING.get()) continue;
                entries.accept((ItemLike) it);
+               if (it instanceof SolarBatteryItem) {
+                  ItemStack charged = new ItemStack(it);
+                  SolarBatteryItem.setEnergy(charged, SolarBatteryItem.MAX_ENERGY);
+                  entries.accept(charged);
+               }
             }
+
+            entries.accept(AncientPedestalMapLogic.createUnresolvedCreativeMap());
 
             for (var attributedItem : ModAttributedItems.ALL) {
                Item it = attributedItem.get();

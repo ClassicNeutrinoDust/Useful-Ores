@@ -84,7 +84,7 @@ public class EnderiumPendingLaunchData extends SavedData {
     public static EnderiumPendingLaunchData get(ServerLevel anyLevel) {
         ServerLevel overworld = anyLevel.getServer().overworld();
         DimensionDataStorage storage = overworld.getDataStorage();
-        return TYPE.get(storage, "enderium_pending_launch");
+        return TYPE.get(storage, com.neutrinodust.useful_ores.ModSavedData.id(com.neutrinodust.useful_ores.ModSavedData.ENDERIUM_PENDING_LAUNCH));
     }
 
     @Override

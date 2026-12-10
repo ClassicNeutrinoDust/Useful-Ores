@@ -1,11 +1,11 @@
 package com.neutrinodust.useful_ores.block;
 
+import com.neutrinodust.useful_ores.ModSavedData;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -141,7 +141,7 @@ public class WirelessRelayNetworkData extends SavedData {
    );
 
    public static final SavedDataType<WirelessRelayNetworkData> TYPE = new SavedDataType<>(
-         Identifier.fromNamespaceAndPath("useful_ores", "wireless_relay_network"),
+         ModSavedData.id(ModSavedData.WIRELESS_RELAY_NETWORK),
          WirelessRelayNetworkData::new,
          CODEC,
         null

@@ -37,7 +37,7 @@ public final class AncientPedestalMapAssignments extends SavedData {
     private AncientPedestalMapAssignments() {}
 
     public static AncientPedestalMapAssignments get(ServerLevel level) {
-        return TYPE.get(level.getDataStorage(), "ancient_pedestal_map_assignments");
+        return TYPE.get(level.getDataStorage(), com.neutrinodust.useful_ores.ModSavedData.id(com.neutrinodust.useful_ores.ModSavedData.ANCIENT_PEDESTAL_MAP_ASSIGNMENTS));
     }
 
     public boolean claim(long targetKey) {

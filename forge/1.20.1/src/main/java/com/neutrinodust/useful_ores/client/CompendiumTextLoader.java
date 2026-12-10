@@ -30,6 +30,7 @@ public class CompendiumTextLoader {
             case "it" -> "it_it";
             case "ru" -> "ru_ru";
             case "zh" -> "zh_cn";
+            case "uk" -> "ru_ru";
             default -> "en_us";
          };
          id = ResourceLocation.tryParse("useful_ores:compendium/" + fallbackLocale + "/" + textFile + ".txt");

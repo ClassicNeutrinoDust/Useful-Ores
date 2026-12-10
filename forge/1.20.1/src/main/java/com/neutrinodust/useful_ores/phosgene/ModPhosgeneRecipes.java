@@ -18,6 +18,11 @@ public final class ModPhosgeneRecipes {
   @Override public PhosgenePotionPowderRecipe fromNetwork(ResourceLocation id,FriendlyByteBuf buf){return new PhosgenePotionPowderRecipe(id,buf.readEnum(CraftingBookCategory.class));}
   @Override public void toNetwork(FriendlyByteBuf buf,PhosgenePotionPowderRecipe recipe){buf.writeEnum(recipe.category());}
  });
+ public static final RegistryObject<RecipeSerializer<com.neutrinodust.useful_ores.solar.SolariteMinecartRechargeRecipe>> SOLARITE_MINECART_RECHARGE_SERIALIZER=SERIALIZERS.register("solarite_minecart_recharge",()->new RecipeSerializer<>(){
+  @Override public com.neutrinodust.useful_ores.solar.SolariteMinecartRechargeRecipe fromJson(ResourceLocation id,JsonObject json){String v=GsonHelper.getAsString(json,"category","misc");CraftingBookCategory c;try{c=CraftingBookCategory.valueOf(v.toUpperCase(Locale.ROOT));}catch(IllegalArgumentException e){c=CraftingBookCategory.MISC;}return new com.neutrinodust.useful_ores.solar.SolariteMinecartRechargeRecipe(id,c);}
+  @Override public com.neutrinodust.useful_ores.solar.SolariteMinecartRechargeRecipe fromNetwork(ResourceLocation id,FriendlyByteBuf buf){return new com.neutrinodust.useful_ores.solar.SolariteMinecartRechargeRecipe(id,buf.readEnum(CraftingBookCategory.class));}
+  @Override public void toNetwork(FriendlyByteBuf buf,com.neutrinodust.useful_ores.solar.SolariteMinecartRechargeRecipe recipe){buf.writeEnum(recipe.category());}
+ });
  public static void init(IEventBus bus){SERIALIZERS.register(bus);}
  private ModPhosgeneRecipes(){}
 }

@@ -1,13 +1,12 @@
 package com.neutrinodust.useful_ores.phosgene;
 
+import com.neutrinodust.useful_ores.ModSavedData;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -40,7 +39,7 @@ public final class PhosgenePowderData extends SavedData {
     );
 
     public static final SavedDataType<PhosgenePowderData> TYPE = new SavedDataType<>(
-            "phosgene_powder_blocks",
+            ModSavedData.id(ModSavedData.PHOSGENE_POWDER_BLOCKS),
             PhosgenePowderData::new,
             CODEC,
         null

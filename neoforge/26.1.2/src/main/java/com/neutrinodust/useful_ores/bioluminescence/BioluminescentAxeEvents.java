@@ -5,7 +5,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.AxeItem;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
@@ -17,7 +17,7 @@ public class BioluminescentAxeEvents {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onRightClickAxeScrapeGlow(PlayerInteractEvent.RightClickBlock event) {
         ItemStack stack = event.getItemStack();
-        if (!(stack.getItem() instanceof AxeItem)) return;
+        if (!stack.is(ItemTags.AXES)) return;
 
         Level level = event.getLevel();
         if (level.isClientSide() || !(level instanceof ServerLevel serverLevel)) return;

@@ -22,9 +22,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 
-import java.util.List;
-import java.util.ArrayList;
-import com.neutrinodust.useful_ores.item.SpearItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.SwordItem;

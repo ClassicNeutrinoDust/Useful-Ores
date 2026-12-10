@@ -1,5 +1,6 @@
 package com.neutrinodust.useful_ores.block.rail;
 
+import com.neutrinodust.useful_ores.ModSavedData;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
@@ -9,7 +10,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
@@ -74,7 +74,7 @@ public class EnderiumPendingLaunchData extends SavedData {
     );
 
     public static final SavedDataType<EnderiumPendingLaunchData> TYPE = new SavedDataType<>(
-            Identifier.fromNamespaceAndPath("useful_ores", "enderium_pending_launch").toString(),
+            ModSavedData.id(ModSavedData.ENDERIUM_PENDING_LAUNCH),
             EnderiumPendingLaunchData::new,
             CODEC,
             null

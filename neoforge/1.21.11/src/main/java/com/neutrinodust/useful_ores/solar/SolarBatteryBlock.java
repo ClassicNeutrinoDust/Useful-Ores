@@ -99,5 +99,31 @@ public class SolarBatteryBlock extends BaseEntityBlock {
         }
         return super.playerWillDestroy(level, pos, state, player);
     }
-}
 
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, net.minecraft.core.Direction direction) {
+        if (level.getBlockEntity(pos) instanceof SolarBatteryBlockEntity be) {
+            return Math.round(15.0F * be.getEnergy() / SolarBatteryItem.MAX_ENERGY);
+        }
+        return 0;
+    }
+
+    @Override
+    protected boolean isSignalSource(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        if (level.getBlockEntity(pos) instanceof SolarBatteryBlockEntity be
+                && be.isOutputtingTo(direction.getOpposite())) {
+            return 8;
+        }
+        return 0;
+    }
+}

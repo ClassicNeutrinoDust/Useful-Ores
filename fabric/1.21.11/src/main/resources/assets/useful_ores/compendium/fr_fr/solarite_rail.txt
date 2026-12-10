@@ -1,3 +1,7 @@
-Rail rapide pour le [wagonnet à batterie de solarite](Utility/Solarite Battery Minecart). Il reste droit et propulse les wagonnets autrement que les rails propulseurs classiques. Sa texture change entre le jour et la nuit.
+Rail à grande vitesse propulsant le [Wagonnet à batterie en solarite](Utility/Solarite Battery Minecart) ainsi que les wagonnets normaux jusqu’à 32 blocs par seconde (1,6 bloc par tick). Il ralentit automatiquement les wagonnets avant les montées et les fait rebondir proprement contre un bloc solide en cul-de-sac.
 
-Posez-le sur la voie. Un signal de redstone provenant d’un bloc voisin donne une impulsion au wagonnet. Il n’a pas de sélecteur de mode.
+Énergie solaire et batterie : le rail s’active automatiquement le jour et s’éteint la nuit ou dans l’obscurité. Reliez une [Batterie solaire](Utility/Solar Battery) chargée avec jusqu’à 8 poudres de redstone pour alimenter jusqu’à 8 rails connectés partout.
+
+Mode arrêt : un signal redstone externe (levier, torche, répéteur) transforme le rail en arrêt qui immobilise et centre en douceur les wagonnets venant des deux sens tout en mémorisant leur direction. Couper le signal relance automatiquement le wagonnet dans le même sens.
+
+Arrêt de recharge : lorsqu’un Rail en solarite est alimenté à la fois par une [Batterie solaire](Utility/Solar Battery) et un signal redstone externe, sa teinte change et il recharge tout [Wagonnet à batterie en solarite](Utility/Solarite Battery Minecart) arrêté dessus jusqu’à sa libération.

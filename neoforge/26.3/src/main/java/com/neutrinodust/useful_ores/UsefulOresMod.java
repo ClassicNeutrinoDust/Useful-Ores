@@ -44,6 +44,7 @@ import com.neutrinodust.useful_ores.solar.ModSolarComponents;
 import com.neutrinodust.useful_ores.solar.SolarBatteryEvents;
 import com.neutrinodust.useful_ores.xpjar.ArcaniteXpJarEvents;
 import com.neutrinodust.useful_ores.xpjar.ModXpJarComponents;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModLoadingContext;
@@ -56,7 +57,8 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod("useful_ores")
 public class UsefulOresMod {
    public UsefulOresMod(IEventBus eventBus, ModContainer container) {
-      Constants.LOG.info("Hello NeoForge world!");
+
+      NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, LegacySavedDataMigration::onLevelLoad);
 
       ModConfig.register(container);
       com.neutrinodust.useful_ores.config.ModConditions.init(eventBus);
@@ -68,6 +70,7 @@ public class UsefulOresMod {
       ModEntities.init(eventBus);
       ModStructureTypes.init(eventBus);
       ModStructurePieceTypes.init(eventBus);
+      com.neutrinodust.useful_ores.worldgen.ModFeatures.init(eventBus);
       ModTab.init(eventBus);
 
       ModDataComponents.init(eventBus);

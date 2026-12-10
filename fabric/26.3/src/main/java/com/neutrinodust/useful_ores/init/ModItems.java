@@ -1,5 +1,7 @@
 package com.neutrinodust.useful_ores.init;
 
+import com.neutrinodust.useful_ores.block.CaveOreBlock;
+
 import java.util.List;
 import com.neutrinodust.useful_ores.block.SuperBeaconBlock;
 import net.minecraft.world.item.Item;
@@ -21,7 +23,7 @@ public class ModItems {
             new float[]{5.0F, -3.0F},
             () -> new Properties().rarity(Rarity.RARE)
    );
-   public static final List<ModRegisters.RegisteredBlock<Block>> CHROMITE_BLOCKS = ModRegisters.registerAllBlocks(
+   public static final List<ModRegisters.RegisteredBlock<Block>> CHROMITE_BLOCKS = ModRegisters.registerOverworldAllBlocks(
       "chromite",
       new float[]{8.0F, 10.0F},
       SoundType.DEEPSLATE,
@@ -76,7 +78,7 @@ public class ModItems {
             (target, attacker) -> target.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                net.minecraft.world.effect.MobEffects.WITHER, 60, 0))
    );
-   public static final List<ModRegisters.RegisteredBlock<Block>> NYXIUM_BLOCKS = ModRegisters.registerAllBlocks(
+   public static final List<ModRegisters.RegisteredBlock<Block>> NYXIUM_BLOCKS = ModRegisters.registerOverworldAllBlocks(
       "nyxium",
       new float[]{8.0F, 10.0F},
       SoundType.NETHER_ORE,
@@ -107,7 +109,7 @@ public class ModItems {
             (target, attacker) -> target.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                net.minecraft.world.effect.MobEffects.POISON, 60, 0))
    );
-   public static final List<ModRegisters.RegisteredBlock<Block>> PHOSGENE_BLOCKS = ModRegisters.registerAllBlocks(
+   public static final List<ModRegisters.RegisteredBlock<Block>> PHOSGENE_BLOCKS = ModRegisters.registerOverworldAllBlocks(
       "phosgene",
       new float[]{4.0F, 6.0F},
       SoundType.STONE,
@@ -136,7 +138,7 @@ public class ModItems {
             new float[]{3.0F, -3.0F},
             () -> new Properties().rarity(Rarity.EPIC)
    );
-   public static final List<ModRegisters.RegisteredBlock<Block>> ARCANITE_BLOCKS = ModRegisters.registerAllBlocks(
+   public static final List<ModRegisters.RegisteredBlock<Block>> ARCANITE_BLOCKS = ModRegisters.registerOverworldAllBlocks(
       "arcanite",
       new float[]{10.0F, 12.0F},
       SoundType.DEEPSLATE,
@@ -168,7 +170,7 @@ public class ModItems {
                net.minecraft.world.effect.MobEffects.SPEED, 60, 0))
    );
 
-   public static final List<ModRegisters.RegisteredBlock<Block>> FULGURITE_BLOCKS = ModRegisters.registerAllBlocks(
+   public static final List<ModRegisters.RegisteredBlock<Block>> FULGURITE_BLOCKS = ModRegisters.registerOverworldAllBlocks(
       "fulgurite",
       new float[]{8.0F, 10.0F},
       SoundType.DEEPSLATE,
@@ -208,7 +210,7 @@ public class ModItems {
             (target, attacker) -> target.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                net.minecraft.world.effect.MobEffects.SLOWNESS, 60, 0))
    );
-   public static final List<ModRegisters.RegisteredBlock<Block>> OSMIUM_BLOCKS = ModRegisters.registerAllBlocks(
+   public static final List<ModRegisters.RegisteredBlock<Block>> OSMIUM_BLOCKS = ModRegisters.registerOverworldAllBlocks(
       "osmium",
       new float[]{8.0F, 10.0F},
       SoundType.DEEPSLATE,
@@ -263,7 +265,7 @@ public class ModItems {
             (target, attacker) -> target.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                net.minecraft.world.effect.MobEffects.WEAKNESS, 60, 0))
    );
-   public static final List<ModRegisters.RegisteredBlock<Block>> SPERRYLITE_BLOCKS = ModRegisters.registerAllBlocks(
+   public static final List<ModRegisters.RegisteredBlock<Block>> SPERRYLITE_BLOCKS = ModRegisters.registerOverworldAllBlocks(
       "sperrylite",
       new float[]{6.0F, 8.0F},
       SoundType.STONE,
@@ -292,7 +294,7 @@ public class ModItems {
             new float[]{3.0F, -3.0F},
             () -> new Properties().rarity(Rarity.UNCOMMON)
    );
-   public static final List<ModRegisters.RegisteredBlock<Block>> ARGENTITE_BLOCKS = ModRegisters.registerAllBlocks(
+   public static final List<ModRegisters.RegisteredBlock<Block>> ARGENTITE_BLOCKS = ModRegisters.registerOverworldAllBlocks(
       "argentite",
       new float[]{4.0F, 6.0F},
       SoundType.STONE,
@@ -321,7 +323,7 @@ public class ModItems {
             new float[]{2.0F, -3.0F},
             () -> new Properties()
    );
-   public static final List<ModRegisters.RegisteredBlock<Block>> ZEPHYRITE_BLOCKS = ModRegisters.registerAllBlocks(
+   public static final List<ModRegisters.RegisteredBlock<Block>> ZEPHYRITE_BLOCKS = ModRegisters.registerOverworldAllBlocks(
       "zephyrite",
       new float[]{4.0F, 6.0F},
       SoundType.STONE,
@@ -350,7 +352,7 @@ public class ModItems {
             new float[]{4.0F, -3.0F},
             () -> new Properties().rarity(Rarity.EPIC)
    );
-   public static final List<ModRegisters.RegisteredBlock<Block>> ILMENITE_BLOCKS = ModRegisters.registerAllBlocks(
+   public static final List<ModRegisters.RegisteredBlock<Block>> ILMENITE_BLOCKS = ModRegisters.registerOverworldAllBlocks(
       "ilmenite",
       new float[]{10.0F, 14.0F},
       SoundType.DEEPSLATE,
@@ -393,7 +395,7 @@ public class ModItems {
             (target, attacker) -> target.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                net.minecraft.world.effect.MobEffects.SLOWNESS, 40, 1))
    );
-   public static final List<ModRegisters.RegisteredBlock<Block>> SCHEELITE_BLOCKS = ModRegisters.registerAllBlocks(
+   public static final List<ModRegisters.RegisteredBlock<Block>> SCHEELITE_BLOCKS = ModRegisters.registerOverworldAllBlocks(
       "scheelite",
       new float[]{4.0F, 6.0F},
       SoundType.STONE,
@@ -621,7 +623,7 @@ public class ModItems {
 
    public static final ModRegisters.RegisteredBlock<Block> EXTRUDING_CRYSTAL_ORE = ModRegisters.registerBlock(
       "extruding_crystal_ore",
-      Block::new,
+      CaveOreBlock::new,
       net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
          .requiresCorrectToolForDrops()
          .strength(3.0F, 5.0F)
@@ -670,7 +672,8 @@ public class ModItems {
          .strength(0.4F)
          .sound(SoundType.STONE)
          .noCollision()
-         .isRedstoneConductor((state, level, pos) -> false),
+         .isRedstoneConductor((state, level, pos) -> false)
+         .lightLevel(state -> state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED) ? 7 : 0),
       new Properties()
    );
 
@@ -681,7 +684,8 @@ public class ModItems {
          .strength(0.4F)
          .sound(SoundType.STONE)
          .noCollision()
-         .isRedstoneConductor((state, level, pos) -> false),
+         .isRedstoneConductor((state, level, pos) -> false)
+         .lightLevel(state -> state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED) ? 7 : 0),
       new Properties()
    );
 
@@ -870,6 +874,7 @@ public class ModItems {
          .strength(0.5F)
          .sound(SoundType.METAL)
          .noLootTable()
+         .lightLevel(s -> s.getValue(com.neutrinodust.useful_ores.solar.SolarBatteryBlock.CHARGE) * 2)
    );
 
    public static final ModRegisters.RegisteredItem<Item> SOLAR_BATTERY = ModRegisters.registerItem(
@@ -899,6 +904,7 @@ public class ModItems {
          .sound(SoundType.GLASS)
          .noLootTable()
          .noOcclusion()
+         .lightLevel(s -> s.getValue(com.neutrinodust.useful_ores.xpjar.ArcaniteXpJarBlock.FILL_STAGE) * 2)
    );
 
    public static final ModRegisters.RegisteredItem<Item> ARCANITE_XP_JAR = ModRegisters.registerItem(

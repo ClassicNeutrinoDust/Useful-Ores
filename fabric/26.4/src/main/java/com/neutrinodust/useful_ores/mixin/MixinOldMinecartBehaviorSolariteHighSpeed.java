@@ -42,6 +42,12 @@ public abstract class MixinOldMinecartBehaviorSolariteHighSpeed {
         BlockPos pos = minecart.getCurrentBlockPosOrRailBelow();
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof BaseRailBlock)) return;
+        if (com.neutrinodust.useful_ores.block.rail.SolariteRailBlock.isStopper(state)) {
+            com.neutrinodust.useful_ores.solar.SolariteRailPowerTracker.rememberDirection(minecart, minecart.getDeltaMovement());
+            com.neutrinodust.useful_ores.block.rail.SolariteRailBlock.snapCartToStopperCenter(minecart, pos, state);
+            ci.cancel();
+            return;
+        }
 
         boolean solariteRail = isActiveSolariteRail(minecart, level);
         double speed = minecart.getDeltaMovement().horizontalDistance();
@@ -103,6 +109,11 @@ public abstract class MixinOldMinecartBehaviorSolariteHighSpeed {
         for (int iteration = 0; iteration < 8 && cart.isAlive() && movementLeft > 1.0e-5; iteration++) {
             BlockPos pos = cart.getCurrentBlockPosOrRailBelow();
             BlockState state = level.getBlockState(pos);
+            if (com.neutrinodust.useful_ores.block.rail.SolariteRailBlock.isStopper(state)) {
+                com.neutrinodust.useful_ores.solar.SolariteRailPowerTracker.rememberDirection(cart, cart.getDeltaMovement());
+                com.neutrinodust.useful_ores.block.rail.SolariteRailBlock.snapCartToStopperCenter(cart, pos, state);
+                return;
+            }
             if (!(state.getBlock() instanceof BaseRailBlock railBlock)) {
                 cart.setOnRails(false);
                 return;
@@ -150,6 +161,11 @@ public abstract class MixinOldMinecartBehaviorSolariteHighSpeed {
         for (int iteration = 0; iteration < 8 && cart.isAlive() && movementLeft > 1.0e-5; iteration++) {
             BlockPos pos = cart.getCurrentBlockPosOrRailBelow();
             BlockState state = level.getBlockState(pos);
+            if (com.neutrinodust.useful_ores.block.rail.SolariteRailBlock.isStopper(state)) {
+                com.neutrinodust.useful_ores.solar.SolariteRailPowerTracker.rememberDirection(cart, cart.getDeltaMovement());
+                com.neutrinodust.useful_ores.block.rail.SolariteRailBlock.snapCartToStopperCenter(cart, pos, state);
+                return;
+            }
             if (!(state.getBlock() instanceof com.neutrinodust.useful_ores.block.rail.SolariteRailBlock railBlock)
                     || !state.getValue(com.neutrinodust.useful_ores.block.rail.SolariteRailBlock.LIT)) {
 
@@ -260,6 +276,10 @@ public abstract class MixinOldMinecartBehaviorSolariteHighSpeed {
             double horizontalDistance = outPosition.horizontal().distanceTo(cart.position().horizontal());
             double projectedY = outPosition.y + (isDescendingOrdinary(movement, shape) ? horizontalDistance : -horizontalDistance);
             if (cart.getY() < projectedY) cart.setPos(cart.getX(), projectedY, cart.getZ());
+        }
+        if (cart.position().distanceTo(oldPosition) < 1.0e-5 && used > 1.0e-5) {
+            cart.setDeltaMovement(Vec3.ZERO);
+            return 0.0;
         }
         cart.setDeltaMovement(movement);
         return movementLeft;

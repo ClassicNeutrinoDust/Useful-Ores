@@ -45,8 +45,7 @@ public class ArcaniteXpJarItem extends BlockItem {
     }
 
     private static void updateFillModel(ItemStack stack, int xp) {
-        int level = Math.round(7.0F * xp / ArcaniteXpJarBlockEntity.MAX_XP);
-        level = Math.clamp(level, 0, 7);
+        int level = xp <= 0 ? 0 : Math.clamp(Math.max(1, Math.round(7.0F * xp / ArcaniteXpJarBlockEntity.MAX_XP)), 1, 7);
         stack.set(DataComponents.CUSTOM_MODEL_DATA,
                 new CustomModelData(List.of((float) level), List.of(), List.of(), List.of()));
     }

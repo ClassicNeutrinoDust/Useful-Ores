@@ -150,6 +150,16 @@ public class NyxiumDarkBarrierBlock extends BaseEntityBlock {
     }
 
     @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            if (level.getBlockEntity(pos) instanceof NyxiumDarkBarrierBlockEntity be) {
+                be.dropPendingConversions(serverLevel, pos);
+            }
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new NyxiumDarkBarrierBlockEntity(pos, state);
     }

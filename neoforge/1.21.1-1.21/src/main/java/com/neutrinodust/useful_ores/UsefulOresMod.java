@@ -57,7 +57,6 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod("useful_ores")
 public class UsefulOresMod {
    public UsefulOresMod(IEventBus eventBus, ModContainer container) {
-      Constants.LOG.info("Hello NeoForge world!");
 
       ModConfig.register(container);
       com.neutrinodust.useful_ores.config.ModConditions.init(eventBus);
@@ -87,6 +86,7 @@ public class UsefulOresMod {
       NeoForge.EVENT_BUS.register(new FarseekerBlockEvents());
       NeoForge.EVENT_BUS.register(new FarseekerLootEvents());
       com.neutrinodust.useful_ores.pedestal.AncientPedestalMapLootFunction.init(eventBus);
+      NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerAboutToStartEvent e) -> LegacySavedDataMigration.migrateServer(e.getServer()));
       NeoForge.EVENT_BUS.register(new AncientPedestalMapLootEvents());
       NeoForge.EVENT_BUS.register(new OreDropLootEvents());
 

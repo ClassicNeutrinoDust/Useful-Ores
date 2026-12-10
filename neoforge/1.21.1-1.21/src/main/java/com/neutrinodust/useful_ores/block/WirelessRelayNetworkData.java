@@ -152,7 +152,7 @@ public class WirelessRelayNetworkData extends SavedData {
    public static WirelessRelayNetworkData get(ServerLevel anyLevel) {
       ServerLevel overworld = anyLevel.getServer().overworld();
       DimensionDataStorage storage = overworld.getDataStorage();
-      return storage.computeIfAbsent(TYPE, "wireless_relay_network");
+      return storage.computeIfAbsent(TYPE, com.neutrinodust.useful_ores.ModSavedData.id(com.neutrinodust.useful_ores.ModSavedData.WIRELESS_RELAY_NETWORK));
    }
 
    public long nextVersion() {

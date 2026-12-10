@@ -48,7 +48,7 @@ public final class PhosgenePowderData extends SavedData {
     );
 
     public static PhosgenePowderData get(ServerLevel level) {
-        return TYPE.get(level.getDataStorage(), "phosgene_powder_blocks");
+        return TYPE.get(level.getDataStorage(), com.neutrinodust.useful_ores.ModSavedData.id(com.neutrinodust.useful_ores.ModSavedData.PHOSGENE_POWDER_BLOCKS));
     }
 
     public Applied get(BlockPos pos) {

@@ -1,9 +1,9 @@
 package com.neutrinodust.useful_ores.lock;
 
+import com.neutrinodust.useful_ores.ModSavedData;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -58,7 +58,7 @@ public class ChestLockData extends SavedData {
     );
 
     public static final SavedDataType<ChestLockData> TYPE = new SavedDataType<>(
-            Identifier.fromNamespaceAndPath("useful_ores", "chest_locks"),
+            ModSavedData.id(ModSavedData.CHEST_LOCKS),
             ChestLockData::new,
             CODEC,
         null

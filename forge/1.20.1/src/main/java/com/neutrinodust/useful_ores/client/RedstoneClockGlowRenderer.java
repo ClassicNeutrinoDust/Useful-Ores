@@ -18,6 +18,11 @@ public class RedstoneClockGlowRenderer implements net.minecraft.client.renderer.
     }
 
     @Override
+    public int getViewDistance() {
+        return 256;
+    }
+
+    @Override
     public void render(RedstoneClockBlockEntity clock, float partialTick, PoseStack poseStack,
                         MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
         BlockState state = clock.getBlockState();

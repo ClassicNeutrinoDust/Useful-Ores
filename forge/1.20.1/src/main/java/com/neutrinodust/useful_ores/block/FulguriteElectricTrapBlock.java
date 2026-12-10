@@ -150,5 +150,14 @@ public class FulguriteElectricTrapBlock extends BaseEntityBlock {
       }
    }
 
-}
 
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return state.getValue(ACTIVE) ? 15 : 0;
+    }
+}

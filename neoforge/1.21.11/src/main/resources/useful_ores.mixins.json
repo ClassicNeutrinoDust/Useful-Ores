@@ -22,7 +22,6 @@
     "MixinHopperLockedChest"
   ],
   "client": [
-    "MixinMinecraft",
     "MixinPistonHeadRenderer",
     "MixinAbstractMinecartRendererTexture",
     "MixinLivingEntityRenderStatePainite",

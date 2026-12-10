@@ -33,6 +33,23 @@ public final class ModPhosgeneRecipes {
             POTION_POWDER_SERIALIZER = SERIALIZERS.register("phosgene_potion_powder",
             () -> new RecipeSerializer<>(CODEC, STREAM_CODEC));
 
+    private static final MapCodec<com.neutrinodust.useful_ores.solar.SolariteMinecartRechargeRecipe> RECHARGE_CODEC =
+            RecordCodecBuilder.mapCodec(instance -> instance.group(
+                    CraftingBookCategory.CODEC.optionalFieldOf("category", CraftingBookCategory.MISC)
+                            .forGetter(r -> CraftingBookCategory.MISC)
+            ).apply(instance, com.neutrinodust.useful_ores.solar.SolariteMinecartRechargeRecipe::new));
+
+    private static final StreamCodec<RegistryFriendlyByteBuf, com.neutrinodust.useful_ores.solar.SolariteMinecartRechargeRecipe> RECHARGE_STREAM_CODEC =
+            StreamCodec.composite(
+                    ByteBufCodecs.idMapper(i -> CraftingBookCategory.values()[i], Enum::ordinal),
+                    r -> CraftingBookCategory.MISC,
+                    com.neutrinodust.useful_ores.solar.SolariteMinecartRechargeRecipe::new
+            );
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.neutrinodust.useful_ores.solar.SolariteMinecartRechargeRecipe>>
+            SOLARITE_MINECART_RECHARGE_SERIALIZER = SERIALIZERS.register("solarite_minecart_recharge",
+            () -> new RecipeSerializer<>(RECHARGE_CODEC, RECHARGE_STREAM_CODEC));
+
     public static void init(IEventBus bus) {
         SERIALIZERS.register(bus);
     }

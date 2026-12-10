@@ -10,7 +10,7 @@ import net.minecraftforge.common.crafting.conditions.IConditionSerializer;
 
 public final class ModConditions {
 
-    public static final ResourceLocation ITEM_ENABLED_ID = new ResourceLocation("useful_ores", "item_enabled");
+    public static final ResourceLocation ITEM_ENABLED_ID = ResourceLocation.fromNamespaceAndPath("useful_ores", "item_enabled");
 
     private ModConditions() {}
 

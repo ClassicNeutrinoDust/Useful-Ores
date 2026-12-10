@@ -1,14 +1,16 @@
 package com.neutrinodust.useful_ores.item;
 
+import com.neutrinodust.useful_ores.init.ModEntities;
+import com.neutrinodust.useful_ores.init.ModItems;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -18,13 +20,12 @@ import org.jspecify.annotations.Nullable;
 
 public class NyxiumArrowItem extends ArrowItem {
 
-    static final float STEAL_AMOUNT     = 2.0F;
-    static final float MIN_TARGET_HP    = 1.0F;
-    static final int   ABSORPTION_TICKS = Integer.MAX_VALUE / 2;
+    static final float STEAL_AMOUNT = 2.0F;
+    static final float MIN_TARGET_HP = 1.0F;
+    static final int ABSORPTION_TICKS = Integer.MAX_VALUE / 2;
 
     public NyxiumArrowItem(Item.Properties properties) {
         super(properties);
-        net.minecraft.world.level.block.DispenserBlock.registerProjectileBehavior(this);
     }
 
     @Override
@@ -44,7 +45,7 @@ public class NyxiumArrowItem extends ArrowItem {
 
     static void applySiphon(LivingEntity target, LivingEntity shooter) {
         float available = target.getHealth() - MIN_TARGET_HP;
-        float stolen    = Math.min(STEAL_AMOUNT, Math.max(0.0F, available));
+        float stolen = Math.min(STEAL_AMOUNT, Math.max(0.0F, available));
         if (stolen <= 0.0F) return;
 
         target.setHealth(target.getHealth() - stolen);
@@ -62,10 +63,10 @@ public class NyxiumArrowItem extends ArrowItem {
     }
 
     static void addAbsorption(LivingEntity entity, float amount) {
-        float current   = entity.getAbsorptionAmount();
-        float newTotal  = current + amount;
-        float rounded   = (float)(Math.ceil(newTotal / 4.0) * 4.0);
-        int   amplifier = Math.max(0, (int)(rounded / 4.0f) - 1);
+        float current = entity.getAbsorptionAmount();
+        float newTotal = current + amount;
+        float rounded = (float)(Math.ceil(newTotal / 4.0) * 4.0);
+        int amplifier = Math.max(0, (int)(rounded / 4.0f) - 1);
 
         entity.addEffect(new MobEffectInstance(
                 MobEffects.ABSORPTION,
@@ -79,14 +80,23 @@ public class NyxiumArrowItem extends ArrowItem {
         entity.setAbsorptionAmount(newTotal);
     }
 
-    public static class NyxiumArrow extends Arrow {
+    public static class NyxiumArrow extends AbstractArrow {
+
+        public NyxiumArrow(EntityType<? extends NyxiumArrow> type, Level level) {
+            super(type, level);
+        }
 
         public NyxiumArrow(Level level, LivingEntity owner, ItemStack pickupItem, @Nullable ItemStack firedFromWeapon) {
-            super(level, owner, pickupItem, firedFromWeapon);
+            super(ModEntities.NYXIUM_ARROW, owner, level, pickupItem, firedFromWeapon);
         }
 
         public NyxiumArrow(Level level, double x, double y, double z, ItemStack pickupItem, @Nullable ItemStack firedFromWeapon) {
-            super(level, x, y, z, pickupItem, firedFromWeapon);
+            super(ModEntities.NYXIUM_ARROW, x, y, z, level, pickupItem, firedFromWeapon);
+        }
+
+        @Override
+        protected ItemStack getDefaultPickupItem() {
+            return new ItemStack(ModItems.NYXIUM_ARROW.get());
         }
 
         @Override
@@ -94,7 +104,7 @@ public class NyxiumArrowItem extends ArrowItem {
             Entity hitEntity = result.getEntity();
             LivingEntity target = hitEntity instanceof LivingEntity le ? le : null;
 
-            float healthBefore     = target != null ? target.getHealth()           : 0.0F;
+            float healthBefore = target != null ? target.getHealth() : 0.0F;
             float absorptionBefore = target != null ? target.getAbsorptionAmount() : 0.0F;
 
             super.onHitEntity(result);
@@ -112,4 +122,3 @@ public class NyxiumArrowItem extends ArrowItem {
         }
     }
 }
-

@@ -98,5 +98,31 @@ public class SolarBatteryBlock extends BaseEntityBlock {
         if (be instanceof SolarBatteryBlockEntity battery) SolarBatteryItem.setEnergy(drop, battery.getEnergy());
         return java.util.List.of(drop);
     }
-}
 
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof SolarBatteryBlockEntity be) {
+            return Math.round(15.0F * be.getEnergy() / SolarBatteryItem.MAX_ENERGY);
+        }
+        return 0;
+    }
+
+    @Override
+    public boolean isSignalSource(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        if (level.getBlockEntity(pos) instanceof SolarBatteryBlockEntity be
+                && be.isOutputtingTo(direction.getOpposite())) {
+            return 8;
+        }
+        return 0;
+    }
+}

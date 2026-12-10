@@ -4,7 +4,7 @@ plugins {
 }
 
 val modId = "useful_ores"
-val modVersion = project.findProperty("mod_version") as String? ?: "2.2.1+mc1.21.11"
+val modVersion = project.findProperty("mod_version") as String? ?: "2.2.2-1.21.11"
 val neoForgeVersion = project.findProperty("neoforge_version") as String? ?: "21.11.44"
 val geckolibVersion = project.findProperty("geckolib_version") as String? ?: "5.4.5"
 

@@ -36,7 +36,7 @@ public class BioluminescentBlockData extends SavedData {
 
     public static BioluminescentBlockData get(ServerLevel level) {
         DimensionDataStorage storage = level.getDataStorage();
-        return TYPE.get(storage, "bioluminescent_blocks");
+        return TYPE.get(storage, com.neutrinodust.useful_ores.ModSavedData.id(com.neutrinodust.useful_ores.ModSavedData.BIOLUMINESCENT_BLOCKS));
     }
 
     public void markGlowing(BlockPos pos) {

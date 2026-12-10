@@ -1,5 +1,6 @@
 package com.neutrinodust.useful_ores.entity;
 
+import com.neutrinodust.useful_ores.block.rail.EnderiumRailLaunchEnforcer;
 import com.neutrinodust.useful_ores.block.rail.SolariteRailBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -67,10 +68,31 @@ public class SolariteBatteryMinecartEntity extends Minecart {
         return com.neutrinodust.useful_ores.init.ModItems.SOLARITE_BATTERY_MINECART.get();
     }
 
+    private net.minecraft.world.item.ItemStack buildDropStack() {
+        net.minecraft.world.item.ItemStack drop = new net.minecraft.world.item.ItemStack(
+                com.neutrinodust.useful_ores.init.ModItems.SOLARITE_BATTERY_MINECART.get());
+        com.neutrinodust.useful_ores.item.SolariteBatteryMinecartItem.setEnergy(
+                drop, Math.round(getBatteryLevel() * com.neutrinodust.useful_ores.solar.SolarBatteryItem.MAX_ENERGY));
+        if (this.hasCustomName()) {
+            drop.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, this.getCustomName());
+        }
+        return drop;
+    }
+
     @Override
     public net.minecraft.world.item.ItemStack getPickResult() {
-        return new net.minecraft.world.item.ItemStack(
-                com.neutrinodust.useful_ores.init.ModItems.SOLARITE_BATTERY_MINECART.get());
+        return buildDropStack();
+    }
+
+    @Override
+    public void destroy(ServerLevel level, net.minecraft.world.damagesource.DamageSource source) {
+        this.kill(level);
+        if (level.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.ENTITY_DROPS)) {
+            net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(
+                    level, this.getX(), this.getY(), this.getZ(), buildDropStack());
+            drop.setDefaultPickUpDelay();
+            level.addFreshEntity(drop);
+        }
     }
 
     @Override
@@ -121,6 +143,10 @@ public class SolariteBatteryMinecartEntity extends Minecart {
         return entityData.get(DATA_BATTERY);
     }
 
+    public void setBatteryLevel(float level) {
+        entityData.set(DATA_BATTERY, Math.max(0.0F, Math.min(1.0F, level)));
+    }
+
     private BlockPos railPos() {
         return getCurrentBlockPosOrRailBelow();
     }
@@ -149,9 +175,13 @@ public class SolariteBatteryMinecartEntity extends Minecart {
                 && state.getValue(BlockStateProperties.POWERED);
     }
 
+    private boolean isOnStopperRail() {
+        return SolariteRailBlock.isStopper(railState());
+    }
+
     private boolean hasPropulsionPower(double currentSpeed) {
         if (isOnSolariteRail()) {
-            return hasSunlight() || getBatteryLevel() > 0f;
+            return isSolariteRailActive() || hasSunlight() || getBatteryLevel() > 0f;
         }
 
         if (isOnPoweredRail()) {
@@ -163,7 +193,7 @@ public class SolariteBatteryMinecartEntity extends Minecart {
     }
 
     private double targetSpeed() {
-        if (isOnSolariteRail() && hasSunlight()) return SOLARITE_MAX_SPEED;
+        if (isSolariteRailActive()) return SOLARITE_MAX_SPEED;
         return Math.min(SOLARITE_MAX_SPEED, Math.max(0.0, getCruiseSpeed()));
     }
 
@@ -192,11 +222,45 @@ public class SolariteBatteryMinecartEntity extends Minecart {
         propulsionPrimed = true;
     }
 
+    public void setLastPropulsionDirection(Vec3 direction) {
+        Vec3 projected = projectOntoStraightRailAxis(new Vec3(direction.x, 0.0, direction.z), railState());
+        double len = projected.horizontalDistance();
+        if (len > 1.0e-6) {
+            lastPropulsionDirection = new Vec3(projected.x / len, 0.0, projected.z / len);
+            reversedForCurrentStop = false;
+        }
+    }
+
+    private Vec3 projectOntoStraightRailAxis(Vec3 vec, BlockState state) {
+        if (!(state.getBlock() instanceof BaseRailBlock railBlock)) return vec;
+        RailShape shape = state.getValue(railBlock.getShapeProperty());
+        return switch (shape) {
+            case NORTH_SOUTH, ASCENDING_NORTH, ASCENDING_SOUTH -> new Vec3(0.0, vec.y, vec.z);
+            case EAST_WEST, ASCENDING_EAST, ASCENDING_WEST -> new Vec3(vec.x, vec.y, 0.0);
+            default -> vec;
+        };
+    }
+
+    @Override
+    public void push(double x, double y, double z) {
+        if (!level().isClientSide() && EnderiumRailLaunchEnforcer.isHolding(getUUID())) return;
+        Vec3 projected = projectOntoStraightRailAxis(new Vec3(x, y, z), railState());
+        super.push(projected.x, projected.y, projected.z);
+    }
+
     protected Vec3 applyNaturalSlowdown(Vec3 movement) {
-        Vec3 vanilla = super.applyNaturalSlowdown(movement);
+        if (!level().isClientSide() && EnderiumRailLaunchEnforcer.isHolding(getUUID())) {
+            return Vec3.ZERO;
+        }
+        if (!level().isClientSide() && isOnStopperRail()) {
+            com.neutrinodust.useful_ores.solar.SolariteRailPowerTracker.rememberDirection(this, movement);
+            SolariteRailBlock.snapCartToStopperCenter(this, railPos(), railState());
+            return Vec3.ZERO;
+        }
+        Vec3 vanilla = projectOntoStraightRailAxis(super.applyNaturalSlowdown(movement), railState());
         double speed = vanilla.horizontalDistance();
 
-        if (speed > MIN_MOVING_SPEED) {
+        if (speed > 0.01) {
             lastPropulsionDirection = new Vec3(vanilla.x / speed, 0.0, vanilla.z / speed);
         }
 
@@ -238,7 +302,7 @@ public class SolariteBatteryMinecartEntity extends Minecart {
         double target = targetSpeed();
         if (speed >= target - 1.0e-9) return vanilla;
 
-        double acceleration = solariteRail && hasSunlight() ? 0.10 : 0.08;
+        double acceleration = isSolariteRailActive() ? 0.10 : 0.08;
         double newSpeed = Math.min(target, speed + acceleration);
         double scale = newSpeed / speed;
         return new Vec3(vanilla.x * scale, vanilla.y, vanilla.z * scale);
@@ -308,7 +372,7 @@ public class SolariteBatteryMinecartEntity extends Minecart {
 
     private void updateSpeedController() {
 
-        if (isOnSolariteRail() && hasSunlight()) return;
+        if (isSolariteRailActive()) return;
 
         if (requestedDirection == 0) return;
 
@@ -349,9 +413,26 @@ public class SolariteBatteryMinecartEntity extends Minecart {
 
         super.tick();
 
-        if (level().isClientSide()) return;
+        if (level().isClientSide()) {
+            if (isOnStopperRail()) {
+                setDeltaMovement(Vec3.ZERO);
+                setXRot(0.0F);
+            }
+            return;
+        }
+
+        if (EnderiumRailLaunchEnforcer.isHolding(getUUID())) {
+            setDeltaMovement(Vec3.ZERO);
+            return;
+        }
+        if (isOnStopperRail()) {
+            com.neutrinodust.useful_ores.solar.SolariteRailPowerTracker.rememberDirection(this, getDeltaMovement());
+            SolariteRailBlock.snapCartToStopperCenter(this, railPos(), railState());
+            return;
+        }
 
         trySeatNearbyMob();
+        nudgeOffUnsupportedLedge();
 
         if (!propulsionPrimed && getDeltaMovement().horizontalDistance() > 0.0025) {
             propulsionPrimed = true;
@@ -383,7 +464,7 @@ public class SolariteBatteryMinecartEntity extends Minecart {
         if (!moving) return;
 
         boolean grid = poweredRail && speed <= GRID_POWER_SPEED_THRESHOLD + 1.0e-6;
-        if (grid || solar) return;
+        if (grid || solar || isSolariteRailActive()) return;
 
         if (battery > 0f) {
 
@@ -411,7 +492,7 @@ public class SolariteBatteryMinecartEntity extends Minecart {
         double speed = getDeltaMovement().horizontalDistance();
 
         if (isOnSolariteRail()) {
-            return hasSunlight();
+            return isSolariteRailActive();
         }
 
         if (isOnPoweredRail()) {
@@ -429,5 +510,65 @@ public class SolariteBatteryMinecartEntity extends Minecart {
     public boolean isRunningOnBatteryPower() {
         return !isRunningOnFreeSolarPower() && !isRunningOnGridPower();
     }
-}
 
+    private void nudgeOffUnsupportedLedge() {
+        if (isOnRails() || !onGround()) return;
+        BlockPos belowCenter = BlockPos.containing(getX(), getY() - 0.1D, getZ());
+        BlockState belowState = level().getBlockState(belowCenter);
+        if (BaseRailBlock.isRail(belowState)) return;
+        if (!belowState.getCollisionShape(level(), belowCenter).isEmpty()) return;
+
+        double fx = getX() - belowCenter.getX();
+        double fz = getZ() - belowCenter.getZ();
+        double px = 0.0D;
+        double pz = 0.0D;
+
+        if (fx < 0.49D && !level().getBlockState(belowCenter.west()).getCollisionShape(level(), belowCenter.west()).isEmpty()) {
+            px += 1.0D;
+        }
+        if (fx > 0.51D && !level().getBlockState(belowCenter.east()).getCollisionShape(level(), belowCenter.east()).isEmpty()) {
+            px -= 1.0D;
+        }
+        if (fz < 0.49D && !level().getBlockState(belowCenter.north()).getCollisionShape(level(), belowCenter.north()).isEmpty()) {
+            pz += 1.0D;
+        }
+        if (fz > 0.51D && !level().getBlockState(belowCenter.south()).getCollisionShape(level(), belowCenter.south()).isEmpty()) {
+            pz -= 1.0D;
+        }
+
+        if (px == 0.0D && pz == 0.0D) {
+            if (fx < 0.49D && fz < 0.49D && !level().getBlockState(belowCenter.north().west()).getCollisionShape(level(), belowCenter.north().west()).isEmpty()) {
+                px += 1.0D;
+                pz += 1.0D;
+            } else if (fx > 0.51D && fz < 0.49D && !level().getBlockState(belowCenter.north().east()).getCollisionShape(level(), belowCenter.north().east()).isEmpty()) {
+                px -= 1.0D;
+                pz += 1.0D;
+            } else if (fx < 0.49D && fz > 0.51D && !level().getBlockState(belowCenter.south().west()).getCollisionShape(level(), belowCenter.south().west()).isEmpty()) {
+                px += 1.0D;
+                pz -= 1.0D;
+            } else if (fx > 0.51D && fz > 0.51D && !level().getBlockState(belowCenter.south().east()).getCollisionShape(level(), belowCenter.south().east()).isEmpty()) {
+                px -= 1.0D;
+                pz -= 1.0D;
+            }
+        }
+
+        double len = Math.hypot(px, pz);
+        if (len < 1.0E-6D) return;
+        double nx = px / len;
+        double nz = pz / len;
+        Vec3 vel = getDeltaMovement();
+        double along = vel.x * nx + vel.z * nz;
+        if (along < 0.16D) {
+            double add = 0.16D - along;
+            setDeltaMovement(vel.x + nx * add, vel.y, vel.z + nz * add);
+        }
+    }
+
+    public boolean rechargeFromBlock(float amount) {
+        if (amount <= 0.0F) return false;
+        float current = getBatteryLevel();
+        if (current >= 1.0F) return false;
+        entityData.set(DATA_BATTERY, Math.min(1.0F, current + amount));
+        return true;
+    }
+}

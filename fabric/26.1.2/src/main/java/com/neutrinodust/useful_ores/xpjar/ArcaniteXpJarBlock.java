@@ -227,8 +227,8 @@ public class ArcaniteXpJarBlock extends BaseEntityBlock {
     }
 
     public static int stageForXp(int xp) {
-        int stage = Math.round(7.0F * xp / ArcaniteXpJarBlockEntity.MAX_XP);
-        return Math.clamp(stage, 0, 7);
+        if (xp <= 0) return 0;
+        return Math.clamp(Math.max(1, Math.round(7.0F * xp / ArcaniteXpJarBlockEntity.MAX_XP)), 1, 7);
     }
 
     private static void updateFillStage(Level level, BlockPos pos, BlockState state, int newXp) {
@@ -251,5 +251,17 @@ public class ArcaniteXpJarBlock extends BaseEntityBlock {
         Block.popResource(level, pos, drop);
         level.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 0.6f, 1.0f);
     }
-}
 
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, net.minecraft.core.Direction direction) {
+        if (level.getBlockEntity(pos) instanceof ArcaniteXpJarBlockEntity be) {
+            return Math.round(15.0F * be.getStoredXp() / ArcaniteXpJarBlockEntity.MAX_XP);
+        }
+        return 0;
+    }
+}

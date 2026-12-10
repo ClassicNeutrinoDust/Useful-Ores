@@ -27,3 +27,7 @@ Remote switch: Relay A beside a lever and Relay B beside a lamp, in SINGLE mode.
 Tips
 
 All linked relays must be in the same dimension and within 100 blocks. Each relay still needs ordinary redstone wiring for its local circuit. If the network fails, check the mode, the upstream links, and then the OR, AND or LATEST setting.
+
+Selection glow: while linking, the currently selected relay is highlighted with a golden spectral outline so you can easily track which relay is active.
+
+Vanilla redstone clocks: when feeding a pure vanilla redstone clock into a relay, place a Redstone Repeater between the clock and the relay's input side so pulses transmit reliably.

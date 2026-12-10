@@ -319,6 +319,19 @@ public class NyxiumDarkBarrierBlockEntity extends BlockEntity implements softwar
       }
    }
 
+   public void dropPendingConversions(ServerLevel serverLevel, BlockPos pos) {
+      if (this.pending.isEmpty()) return;
+      for (PendingConversion conversion : this.pending) {
+         for (ItemStack stack : conversion.results()) {
+            if (!stack.isEmpty()) {
+               net.minecraft.world.Containers.dropItemStack(
+                  serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack.copy());
+            }
+         }
+      }
+      this.pending.clear();
+   }
+
    @Override
    public ClientboundBlockEntityDataPacket getUpdatePacket() {
       return ClientboundBlockEntityDataPacket.create(this);

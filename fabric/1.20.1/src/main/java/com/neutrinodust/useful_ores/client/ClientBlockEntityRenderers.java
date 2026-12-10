@@ -41,9 +41,9 @@ public class ClientBlockEntityRenderers {
 
         EntityRendererRegistry.register(ModEntities.NYXIUMNITE_CUBE_PROJECTILE, NyxiumniteCubeProjectileRenderer::new);
 
-        EntityRendererRegistry.register(ModEntities.SCHEELITE_ARROW, TippableArrowRenderer::new);
-        EntityRendererRegistry.register(ModEntities.ARCANITE_ARROW, TippableArrowRenderer::new);
-        EntityRendererRegistry.register(ModEntities.NYXIUM_ARROW, TippableArrowRenderer::new);
+        EntityRendererRegistry.register(ModEntities.SCHEELITE_ARROW, ctx -> new CustomArrowRenderer<>(ctx, new net.minecraft.resources.ResourceLocation("useful_ores", "textures/entity/projectiles/scheelite_arrow.png")));
+        EntityRendererRegistry.register(ModEntities.ARCANITE_ARROW, ctx -> new CustomArrowRenderer<>(ctx, new net.minecraft.resources.ResourceLocation("useful_ores", "textures/entity/projectiles/arcanite_arrow.png")));
+        EntityRendererRegistry.register(ModEntities.NYXIUM_ARROW, ctx -> new CustomArrowRenderer<>(ctx, new net.minecraft.resources.ResourceLocation("useful_ores", "textures/entity/projectiles/nyxium_arrow.png")));
     }
 
     private ClientBlockEntityRenderers() {}

@@ -1,3 +1,11 @@
-可充电电池，适用于[日耀矿熔炉](Utility/Solarite Furnace)和其他兼容的日耀矿机器。电量会在使用间保留。
+可充电电池，适用于[日耀矿熔炉](Utility/Solarite Furnace)、[日耀矿铁轨](Utility/Solarite Rail)网络及其他日耀矿机器。破坏拾取后仍保留已储存电量。
 
-使用模组的太阳能充电系统为其充电，然后放入兼容机器。它也是合成[日耀矿电池矿车](Utility/Solarite Battery Minecart)的材料。
+充电：晴朗白天放置在露天环境下即可吸收阳光充电（充电时会出现光粒）。
+
+直接供能：将有电的太阳能电池紧贴[日耀矿熔炉](Utility/Solarite Furnace)任意方块放置，即可自动向熔炉输电。
+
+为铁轨供电：用最多 8 格红石粉将有电的太阳能电池连接到[日耀矿铁轨](Utility/Solarite Rail)。红石粉会点亮并激活最多 8 格相连的日耀矿铁轨，使其在夜晚、地下或其他维度保持高速激活状态。直接对电池施加外部红石信号会暂停其铁轨供电。
+
+充电站：当由电池供电的日耀矿铁轨同时收到外部红石信号时，会切换为充电阻挡轨，停住并持续为停靠其上的[日耀矿电池矿车](Utility/Solarite Battery Minecart)充电。
+
+它也是合成[日耀矿电池矿车](Utility/Solarite Battery Minecart)的材料。

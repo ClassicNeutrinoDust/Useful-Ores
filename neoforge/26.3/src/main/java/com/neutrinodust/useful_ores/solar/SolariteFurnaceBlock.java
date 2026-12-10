@@ -67,5 +67,14 @@ public class SolariteFurnaceBlock extends BaseEntityBlock {
             SolariteFurnaceMultiblock.disassemble(level, pos, pos);
         }
     }
-}
 
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, net.minecraft.core.Direction direction) {
+        return net.minecraft.world.inventory.AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
+    }
+}

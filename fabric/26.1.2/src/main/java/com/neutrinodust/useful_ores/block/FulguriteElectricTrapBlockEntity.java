@@ -139,6 +139,7 @@ public class FulguriteElectricTrapBlockEntity extends BlockEntity implements com
          pos.getX() + this.range + 1, pos.getY() + 1.5, pos.getZ() + this.range + 1);
       List<LivingEntity> victims = level.getEntitiesOfClass(LivingEntity.class, fieldBox);
       for (LivingEntity victim : victims) {
+         if (victim.isSpectator() || (victim instanceof Player p && p.getAbilities().instabuild)) continue;
          if (victim instanceof Player player) {
 
             player.hurt(lightningDamage, (float) PLAYER_DAMAGE);
@@ -227,7 +228,9 @@ public class FulguriteElectricTrapBlockEntity extends BlockEntity implements com
    private void ensureRippleRingsExist(ServerLevel level, BlockPos pos, double groundY, double centerX, double centerZ) {
 
       this.rippleRingIds.removeIf(id -> level.getEntity(id) == null);
-      sweepOrphanRings(level, pos);
+      if (this.rippleRingIds.size() < RIPPLE_COUNT) {
+         sweepOrphanRings(level, pos);
+      }
 
       while (this.rippleRingIds.size() < RIPPLE_COUNT) {
          Display.ItemDisplay display = new Display.ItemDisplay(EntityType.ITEM_DISPLAY, level);

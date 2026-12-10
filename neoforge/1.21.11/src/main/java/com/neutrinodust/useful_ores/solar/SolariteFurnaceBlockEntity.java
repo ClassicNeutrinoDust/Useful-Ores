@@ -452,5 +452,16 @@ public class SolariteFurnaceBlockEntity extends BlockEntity implements Container
         items = NonNullList.withSize(4, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(input, items);
     }
-}
 
+    public int acceptAdjacentBatteryCharge(int amount) {
+        if (amount <= 0) return 0;
+        ItemStack battery = this.items.get(SLOT_BATTERY);
+        if (battery.isEmpty() || !battery.is(ModItems.SOLAR_BATTERY.get())) return 0;
+        int current = SolarBatteryItem.getEnergy(battery);
+        if (current >= SolarBatteryItem.MAX_ENERGY) return 0;
+        int added = Math.min(amount, SolarBatteryItem.MAX_ENERGY - current);
+        SolarBatteryItem.setEnergy(battery, current + added);
+        this.setChanged();
+        return added;
+    }
+}

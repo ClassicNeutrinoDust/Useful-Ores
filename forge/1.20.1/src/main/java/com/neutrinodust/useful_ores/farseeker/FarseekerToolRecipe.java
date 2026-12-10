@@ -2,7 +2,6 @@ package com.neutrinodust.useful_ores.farseeker;
 
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.resources.ResourceLocation;
 import com.neutrinodust.useful_ores.attribution.ModAttributedItems;
 import com.neutrinodust.useful_ores.init.ModItems;
 import net.minecraft.world.item.Item;

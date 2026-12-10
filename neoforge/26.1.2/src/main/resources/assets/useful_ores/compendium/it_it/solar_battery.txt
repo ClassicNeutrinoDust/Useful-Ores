@@ -1,3 +1,11 @@
-Batteria ricaricabile per la [Fornace di Solarite](Utility/Solarite Furnace) e altre macchine Solarite compatibili. Mantiene la carica tra un uso e l’altro.
+Batteria ricaricabile per la [Fornace in solarite](Utility/Solarite Furnace), le reti di [Binario in solarite](Utility/Solarite Rail) e altri macchinari in solarite. Mantiene la carica quando viene rotta e raccolta.
 
-Ricaricala con il sistema solare della mod e inseriscila in una macchina compatibile. Serve anche per creare il [Carrello con batteria di Solarite](Utility/Solarite Battery Minecart).
+Ricarica: posizionala all’aperto sotto il cielo sereno durante il giorno per ricaricarla con la luce solare (appaiono particelle durante la carica).
+
+Alimentazione diretta: posizionata accanto a qualsiasi blocco di una [Fornace in solarite](Utility/Solarite Furnace), trasferisce automaticamente energia.
+
+Alimentazione dei binari: collega una Batteria solare carica a un [Binario in solarite](Utility/Solarite Rail) con fino a 8 polveri di redstone. La polvere si illumina e alimenta fino a 8 binari collegati, mantenendoli attivi di notte, sottoterra o in altre dimensioni. Un segnale redstone esterno sulla batteria sospende l’uscita.
+
+Stazioni di ricarica: quando un Binario in solarite alimentato da batteria riceve anche un segnale redstone esterno, diventa una fermata di ricarica che arresta e ricarica qualsiasi [Carrello con batteria in solarite](Utility/Solarite Battery Minecart) fermo sopra di esso.
+
+Serve anche per fabbricare il [Carrello con batteria in solarite](Utility/Solarite Battery Minecart).

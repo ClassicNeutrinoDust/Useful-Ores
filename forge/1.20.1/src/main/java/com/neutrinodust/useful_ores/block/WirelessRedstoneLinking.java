@@ -24,20 +24,20 @@ public final class WirelessRedstoneLinking {
       GlobalPos pending = PENDING.get(player);
 
       if (pending == null) {
-         PENDING.put(player, here);
+         setPending(player, here);
          message(player, "select");
          spark(level, pos);
          return;
       }
 
       if (pending.pos().equals(pos) && pending.dimension().equals(level.dimension())) {
-         PENDING.remove(player);
+         clearPending(player);
          message(player, "deselect");
          return;
       }
 
       if (!pending.dimension().equals(level.dimension())) {
-         PENDING.put(player, here);
+         setPending(player, here);
          message(player, "wrong_dimension");
          spark(level, pos);
          return;
@@ -45,7 +45,7 @@ public final class WirelessRedstoneLinking {
 
       double distance = Math.sqrt(pending.pos().distSqr(pos));
       if (distance > MAX_DISTANCE_BLOCKS) {
-         PENDING.put(player, here);
+         setPending(player, here);
          message(player, "too_far");
          spark(level, pos);
          return;
@@ -54,7 +54,7 @@ public final class WirelessRedstoneLinking {
       BlockPos otherPos = pending.pos();
       if (!(level.getBlockEntity(otherPos) instanceof WirelessRedstoneRelayBlockEntity other)) {
 
-         PENDING.put(player, here);
+         setPending(player, here);
          message(player, "select");
          spark(level, pos);
          return;
@@ -64,7 +64,7 @@ public final class WirelessRedstoneLinking {
       boolean relayIsHub = relay.getMode() != WirelessRedstoneRelayBlockEntity.LinkMode.SINGLE;
 
       if (otherIsHub && relayIsHub) {
-         PENDING.put(player, here);
+         setPending(player, here);
          message(player, "two_hubs");
          spark(level, pos);
          return;
@@ -93,7 +93,7 @@ public final class WirelessRedstoneLinking {
       other.resync(level);
       relay.updateForceLoad(level);
       other.updateForceLoad(level);
-      PENDING.remove(player);
+      clearPending(player);
       message(player, "linked");
       spark(level, pos);
       spark(level, otherPos);
@@ -101,6 +101,7 @@ public final class WirelessRedstoneLinking {
 
    public static void cancelPending(ServerPlayer player) {
       if (PENDING.remove(player) != null) {
+         syncSelection(player, null);
          message(player, "cancelled");
       }
    }
@@ -116,5 +117,21 @@ public final class WirelessRedstoneLinking {
    private static void spark(ServerLevel level, BlockPos pos) {
       level.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 8, 0.2, 0.2, 0.2, 0.01);
    }
-}
 
+   private static void setPending(ServerPlayer player, GlobalPos pos) {
+      PENDING.put(player, pos);
+      syncSelection(player, pos);
+   }
+
+   private static void clearPending(ServerPlayer player) {
+      PENDING.remove(player);
+      syncSelection(player, null);
+   }
+
+   private static void syncSelection(ServerPlayer player, GlobalPos pos) {
+      com.neutrinodust.useful_ores.network.SyncSelectedRelayPacket pkt = pos == null
+            ? new com.neutrinodust.useful_ores.network.SyncSelectedRelayPacket(false, "", 0L)
+            : new com.neutrinodust.useful_ores.network.SyncSelectedRelayPacket(true, pos.dimension().toString(), pos.pos().asLong());
+      com.neutrinodust.useful_ores.network.ModNetworking.sendToPlayer(player, pkt);
+   }
+}

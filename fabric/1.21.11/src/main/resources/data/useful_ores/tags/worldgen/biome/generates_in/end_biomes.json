@@ -1,9 +1,29 @@
 {
   "values": [
     "#minecraft:is_end",
-    { "id": "#wover:is_end/land", "required": false },
-    { "id": "#wover:is_end/highland", "required": false },
-    { "id": "#wover:is_end/midland", "required": false },
-    { "id": "#wover:is_end/small_island", "required": false }
+    {
+      "id": "#wover:is_end/land",
+      "required": false
+    },
+    {
+      "id": "#wover:is_end/highland",
+      "required": false
+    },
+    {
+      "id": "#wover:is_end/midland",
+      "required": false
+    },
+    {
+      "id": "#wover:is_end/small_island",
+      "required": false
+    },
+    {
+      "id": "#c:is_end",
+      "required": false
+    },
+    {
+      "id": "#forge:is_end",
+      "required": false
+    }
   ]
 }

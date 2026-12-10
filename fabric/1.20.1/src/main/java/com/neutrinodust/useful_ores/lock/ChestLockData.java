@@ -67,7 +67,7 @@ public class ChestLockData extends SavedData {
 
     public static ChestLockData get(ServerLevel level) {
         DimensionDataStorage storage = level.getDataStorage();
-        return TYPE.get(storage, "chest_locks");
+        return TYPE.get(storage, com.neutrinodust.useful_ores.ModSavedData.id(com.neutrinodust.useful_ores.ModSavedData.CHEST_LOCKS));
     }
 
     public LockEntry get(BlockPos pos) {

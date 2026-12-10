@@ -1,3 +1,11 @@
-Batería recargable para el [Horno de solarita](Utility/Solarite Furnace) y otras máquinas compatibles de solarita. Conserva la carga entre usos.
+Batería recargable para el [Horno de solarita](Utility/Solarite Furnace), redes de [Raíl de solarita](Utility/Solarite Rail) y otras máquinas de solarita. Conserva la carga al romperla y recogerla.
 
-Cárgala con el sistema solar del mod y colócala en una máquina compatible. También se usa para fabricar la [Vagoneta con batería de solarita](Utility/Solarite Battery Minecart).
+Carga: colócala en el mundo bajo cielo despejado durante el día para cargarla con luz solar (aparecen partículas mientras se carga).
+
+Energía directa: colocar una Batería solar cargada junto a cualquier bloque de un [Horno de solarita](Utility/Solarite Furnace) le transfiere energía automáticamente.
+
+Alimentación de raíles: conecta una Batería solar cargada a un [Raíl de solarita](Utility/Solarite Rail) con hasta 8 bloques de polvo de redstone. El polvo se ilumina y energiza hasta 8 raíles conectados, manteniéndolos activos de noche, bajo tierra o en otras dimensiones. Una señal externa de redstone sobre la batería pausa esta salida.
+
+Estaciones de carga: si un Raíl de solarita alimentado por batería también recibe una señal externa de redstone, pasa a modo parada de carga y recarga cualquier [Vagoneta con batería de solarita](Utility/Solarite Battery Minecart) detenida sobre él.
+
+También se usa para fabricar la [Vagoneta con batería de solarita](Utility/Solarite Battery Minecart).

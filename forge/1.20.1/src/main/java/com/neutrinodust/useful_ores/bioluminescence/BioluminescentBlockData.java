@@ -30,7 +30,7 @@ public class BioluminescentBlockData extends SavedData {
 
     public static BioluminescentBlockData get(ServerLevel level) {
         DimensionDataStorage storage = level.getDataStorage();
-        return storage.computeIfAbsent(tag -> NbtCompat.loadCodec(tag, CODEC, BioluminescentBlockData::new), BioluminescentBlockData::new, "bioluminescent_blocks");
+        return storage.computeIfAbsent(tag -> NbtCompat.loadCodec(tag, CODEC, BioluminescentBlockData::new), BioluminescentBlockData::new, com.neutrinodust.useful_ores.ModSavedData.id(com.neutrinodust.useful_ores.ModSavedData.BIOLUMINESCENT_BLOCKS));
     }
 
     public void markGlowing(BlockPos pos) {
