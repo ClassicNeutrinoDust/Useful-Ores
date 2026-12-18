@@ -3,7 +3,7 @@
 
 Useful Ores expands the normal ores-and-gear formula with custom resources, equipment, redstone systems, machines, magic, alchemy, world-generation features, and utility mechanics.
 
-**Current release line:** `2.1.9/2.2.0/2.2.1`  
+**Current release line:** `2.2.2`  
 **Author:** NeutrinoDust  
 **Environment:** Client and server  
 **Loaders:** Fabric, NeoForge  
@@ -96,8 +96,8 @@ The current public project description documents the following ore/material gene
 
 | Loader | Minecraft versions |
 | --- | --- |
-| Fabric | `1.20.1`, `1.21`, `1.21.1`, `1.21.3`, `1.21.4`, `1.21.5`, `1.21.6`, `1.21.7-1.21.8`, `1.21.10`, `1.21.11`, `26.1.2`, `26.2`, `26.3`, `26.4` |
-| NeoForge | `1.21`, `1.21.1`, `1.21.3`, `1.21.4`, `1.21.5`, `1.21.6`, `1.21.7-1.21.8`, `1.21.10`, `1.21.11`, `26.1.2`, `26.2`, `26.3`, `26.4` |
+| Fabric | `1.20.1`, `1.21`, `1.21.1`, `1.21.3`, `1.21.4`, `1.21.5`, `1.21.6`, `1.21.7-1.21.8`, `1.21.10`, `1.21.11`, `26.1.2`, `26.2`, `26.3`, `26.4/26.4.1` |
+| NeoForge | `1.21`, `1.21.1`, `1.21.3`, `1.21.4`, `1.21.5`, `1.21.6`, `1.21.7-1.21.8`, `1.21.10`, `1.21.11`, `26.1.2`, `26.2`, `26.3`, `26.4`, `26.4.1` |
 | Forge | `1.20.1` |
 Each version is an independent Gradle project. Loader-specific source is kept separate so version-specific APIs, mappings, mixins, and dependencies can evolve independently.
 
@@ -138,7 +138,8 @@ Useful-Ores/
 │   ├── 26.1.2/
 │   ├── 26.2/
 │   ├── 26.3/
-|   └── 26.4/
+|   ├── 26.4
+|   └── 26.4.1/
 │ 
 └── forge/
     ├── 1.20.1/
@@ -212,7 +213,7 @@ This keeps loader-specific dependencies and mappings isolated.
 
 ## Dependency note
 
-Useful Ores requires GeckoLib. Install the GeckoLib build matching your Minecraft version and loader. Modrinth and CurseForge list the project for both Fabric and NeoForge and document GeckoLib as a required dependency. 
+Useful Ores requires GeckoLib. Install the GeckoLib build matching your Minecraft version and loader. Modrinth and CurseForge list the project for both Fabric and NeoForge and document GeckoLib as a required dependency. 26.4+ version don't need geckolib now.
 
 ## Downloads
 
@@ -222,4 +223,4 @@ Useful Ores requires GeckoLib. Install the GeckoLib build matching your Minecraf
 
 ## Release line
 
-The public 2.1.9/2.2.0/2.2.1 files include builds for Minecraft 1.20.1, 1.21-1.21.1, 1.21.3-1.21.8, 1.21.10–1.21.11, 26.1.2, 26.2, 26.3, and 26.4 across Fabric and NeoForge and forge(1.20.1). The latest 26.4 release is available for both loaders. 
+The public 2.1.9/2.2.1/2.2.2 files include builds for Minecraft 1.20.1, 1.21-1.21.1, 1.21.3-1.21.8, 1.21.10–1.21.11, 26.1.2, 26.2, 26.3, and 26.4 across Fabric and NeoForge and forge(1.20.1). The latest 26.4 release is available for both loaders. 
