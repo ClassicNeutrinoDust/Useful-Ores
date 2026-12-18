@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "useful_ores:blocks/argentite_filter",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "useful_ores:argentite_filter"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Carrinho montável e autopropelido com [Bateria solar](Utility/Solar Battery) integrada. Roda em trilhos normais, elétricos, de titânio e [Trilhos de solarita](Utility/Solarite Rail).
+
+Ao andar, use W para acelerar e S para desacelerar. Segure Shift e interaja para abrir os controles de velocidade e escolher uma predefinição. Em linha reta atinge 1,6 bloco por tick (32 blocos por segundo); use Trilho de titânio para curvas mais seguras em alta velocidade.
+
+Recarga: pare o carrinho em uma parada de recarga (um [Trilho de solarita](Utility/Solarite Rail) alimentado por uma [Bateria solar](Utility/Solar Battery) e um sinal externo de redstone) para recarregar automaticamente sua bateria interna antes de relançar.

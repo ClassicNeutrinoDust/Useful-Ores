@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:lonsdaleite_ingot"
+    }
+  ],
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ores/lonsdaleite"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "useful_ores:lonsdaleite_ore_blast_furnace_recipe"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "fixed",
+          "ground"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "useful_ores:item/meteor_staff_flat"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "useful_ores:item/meteor_staff",
+      "model": {
+        "type": "useful_ores:geo_item",
+        "model": "useful_ores:geckolib/models/item/meteor_staff.geo.json",
+        "texture": "useful_ores:textures/geo/meteor_staff_atlas.png",
+        "animate_meteor_core": true
+      }
+    }
+  }
+}

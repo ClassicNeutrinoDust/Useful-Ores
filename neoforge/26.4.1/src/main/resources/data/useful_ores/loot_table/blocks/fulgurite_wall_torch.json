@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "useful_ores:blocks/fulgurite_light_drop",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "useful_ores:fulgurite_torch"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ]
+}

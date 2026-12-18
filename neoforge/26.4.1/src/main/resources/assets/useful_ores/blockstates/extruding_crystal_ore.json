@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "overlay=none": {
+      "model": "useful_ores:block/extruding_crystal_ore"
+    },
+    "overlay=sulfur": {
+      "model": "useful_ores:block/extruding_crystal_ore_sulfur"
+    },
+    "overlay=ice": {
+      "model": "useful_ores:block/extruding_crystal_ore_ice"
+    }
+  }
+}

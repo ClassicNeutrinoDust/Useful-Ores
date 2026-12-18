@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Useful Ores",
+    "min_format": [
+      98,
+      0
+    ],
+    "max_format": [
+      129,
+      0
+    ]
+  }
+}

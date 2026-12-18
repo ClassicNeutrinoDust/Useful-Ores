@@ -1,0 +1,148 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "useful_ores:blocks/nyxium_dark_barrier",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "useful_ores:raw_nyxium",
+          "modifier": {
+            "count": {
+              "type": "minecraft:constant",
+              "value": 6
+            },
+            "type": "minecraft:set_count"
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blackstone",
+          "modifier": {
+            "count": {
+              "type": "minecraft:constant",
+              "value": 2
+            },
+            "type": "minecraft:set_count"
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "useful_ores:raw_arcanite",
+          "modifier": {
+            "count": {
+              "type": "minecraft:constant",
+              "value": 2
+            },
+            "type": "minecraft:set_count"
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "useful_ores:raw_voidshard",
+          "modifier": {
+            "count": {
+              "type": "minecraft:constant",
+              "value": 2
+            },
+            "type": "minecraft:set_count"
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl",
+          "modifier": {
+            "count": {
+              "type": "minecraft:constant",
+              "value": 2
+            },
+            "type": "minecraft:set_count"
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_eye"
+        }
+      ],
+      "condition": {
+        "predicate": {
+          "items": "useful_ores:subspace_pickaxe"
+        },
+        "type": "minecraft:match_tool"
+      }
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "useful_ores:raw_nyxium",
+          "modifier": {
+            "count": {
+              "type": "minecraft:constant",
+              "value": 6
+            },
+            "type": "minecraft:set_count"
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blackstone",
+          "modifier": {
+            "count": {
+              "type": "minecraft:constant",
+              "value": 2
+            },
+            "type": "minecraft:set_count"
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "useful_ores:raw_arcanite",
+          "modifier": {
+            "count": {
+              "type": "minecraft:constant",
+              "value": 2
+            },
+            "type": "minecraft:set_count"
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "useful_ores:raw_voidshard",
+          "modifier": {
+            "count": {
+              "type": "minecraft:constant",
+              "value": 2
+            },
+            "type": "minecraft:set_count"
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl",
+          "modifier": {
+            "count": {
+              "type": "minecraft:constant",
+              "value": 2
+            },
+            "type": "minecraft:set_count"
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_eye"
+        }
+      ],
+      "condition": {
+        "predicate": {
+          "items": "useful_ores:attributed_subspace_pickaxe"
+        },
+        "type": "minecraft:match_tool"
+      }
+    }
+  ]
+}

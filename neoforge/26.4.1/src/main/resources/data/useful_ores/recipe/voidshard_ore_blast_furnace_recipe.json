@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:voidshard_ingot"
+    }
+  ],
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "experience": 8,
+  "cookingtime": 900,
+  "group": "voidshard_ingot",
+  "ingredient": "#c:ores/voidshard",
+  "result": {
+    "id": "useful_ores:voidshard_ingot"
+  }
+}

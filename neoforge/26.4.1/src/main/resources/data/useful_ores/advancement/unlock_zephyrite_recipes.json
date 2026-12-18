@@ -1,0 +1,79 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:zephyrite_sword"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:zephyrite_pickaxe"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:zephyrite_axe"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:zephyrite_hoe"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:zephyrite_shovel"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:zephyrite_helmet"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:zephyrite_chestplate"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:zephyrite_leggings"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:zephyrite_boots"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:zephyrite_nugget"
+    },
+    {
+      "type": "useful_ores:item_enabled",
+      "item": "useful_ores:zephyrite_block"
+    }
+  ],
+  "criteria": {
+    "get_zephyrite_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/zephyrite"
+          }
+        ],
+        "count": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "useful_ores:zephyrite_sword_recipe",
+      "useful_ores:zephyrite_pickaxe_recipe",
+      "useful_ores:zephyrite_axe_recipe",
+      "useful_ores:zephyrite_hoe_recipe",
+      "useful_ores:zephyrite_shovel_recipe",
+      "useful_ores:zephyrite_helmet_recipe",
+      "useful_ores:zephyrite_chestplate_recipe",
+      "useful_ores:zephyrite_leggings_recipe",
+      "useful_ores:zephyrite_boots_recipe",
+      "useful_ores:zephyrite_nugget_recipe",
+      "useful_ores:zephyrite_block_recipe"
+    ]
+  }
+}
